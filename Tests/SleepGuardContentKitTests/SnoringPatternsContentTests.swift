@@ -56,6 +56,12 @@ struct SnoringPatternsContentTests {
     #expect(SnoringPatternsChart.barHeight(0.001, highest: 0.5) > SnoringPatternsChart.barHeight(0, highest: 0.5))
   }
 
+  /// Nights of 1% and 4% count as similar, so their bars mustn't look worlds apart.
+  @Test func aLittleSnoringDrawsShortBars() {
+    #expect(SnoringPatternsChart.barHeight(0.04, highest: 0.04) < 20)
+    #expect(SnoringPatternsChart.barHeight(0.4, highest: 0.4) == 88)
+  }
+
   private func render(_ view: some View) throws -> Data {
     let renderer = ImageRenderer(content: view.frame(width: 390))
     renderer.scale = 2
