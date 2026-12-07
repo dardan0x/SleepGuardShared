@@ -33,12 +33,15 @@ struct SnoringPatternsReportView: View {
   }
 }
 
-/// A bar per night in one colour, scaled to the night with the most snoring.
+/// A bar per night in one colour, scaled to the night with the most snoring,
+/// or to `smallestScale` so a little snoring looks like a little.
 struct SnoringPatternsChart: View {
   let nights: [NightSnoring]
   @Environment(\.theme) private var theme
 
   private static let height: CGFloat = 88
+  /// A full bar is at least this share of the night.
+  static let smallestScale = 0.2
 
   var body: some View {
     let highest = nights.map(\.share).max() ?? 0
@@ -69,8 +72,8 @@ struct SnoringPatternsChart: View {
 
   /// A night without snoring is a thin line; one with a little stays taller.
   static func barHeight(_ share: Double, highest: Double) -> CGFloat {
-    guard share > 0, highest > 0 else { return 3 }
-    return max(8, height * share / highest)
+    guard share > 0 else { return 3 }
+    return max(8, height * share / max(highest, smallestScale))
   }
 }
 
