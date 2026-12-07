@@ -75,6 +75,11 @@ public final class NightEventRecord {
   public var bursts: [SnoreBurst] = []
   /// The clip, as a file name in the clips folder; `nil` when none was kept.
   public var clipFileName: String?
+  /// An encoded `ClipMeasurement`, and the `SnoreSegmenter.version` that made
+  /// it ("": never measured). Data, so its shape can change without a schema
+  /// change. Not part of `NightEvent`: only Snoring Patterns reads it.
+  public var clipMeasurementData: Data?
+  public var clipMeasurementVersion = ""
   public var session: NightRecord?
 
   public init(id: UUID = UUID()) {

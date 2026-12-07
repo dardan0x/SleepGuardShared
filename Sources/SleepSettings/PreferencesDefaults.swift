@@ -27,12 +27,14 @@ public struct PreferencesDefaults: Sendable {
     public static let profilePromptDismissCount = "profilePromptDismissCount"
     public static let interrupterMode = "snoreInterrupterMode"
     public static let melodyID = "snoreInterrupterMelodyID"
+    public static let snoringPatternsEnabled = "snoringPatternsEnabled"
 
     /// Every key, for clearing them all.
     public static let all = [
       sensitivity, detectSleepTalking, preserveRawAudio, recordingDelayMinutes, limitStorage, storageLimitMB,
       limitDays, maxDays, syncToHealth, briefingEnabled, hasCompletedProfile, hasCompletedOnboarding,
       lastBriefingShown, profilePromptDismissCount, interrupterMode, melodyID,
+      snoringPatternsEnabled,
     ]
   }
 
@@ -69,6 +71,7 @@ public struct PreferencesDefaults: Sendable {
     preferences.profilePromptDismissCount = profilePromptDismissCount
     preferences.interrupterMode = interrupterMode
     preferences.melodyID = melodyID
+    preferences.snoringPatternsEnabled = snoringPatternsEnabled
     return preferences
   }
 
@@ -89,6 +92,7 @@ public struct PreferencesDefaults: Sendable {
     profilePromptDismissCount = preferences.profilePromptDismissCount
     interrupterMode = preferences.interrupterMode
     melodyID = preferences.melodyID
+    snoringPatternsEnabled = preferences.snoringPatternsEnabled
   }
 
   /// Back to every default (delete all data).
@@ -182,6 +186,11 @@ public struct PreferencesDefaults: Sendable {
   public var melodyID: Int {
     get { positive(Key.melodyID) ?? Self.fallback.melodyID }
     nonmutating set { defaults.set(newValue, forKey: Key.melodyID) }
+  }
+
+  public var snoringPatternsEnabled: Bool {
+    get { bool(Key.snoringPatternsEnabled) ?? Self.fallback.snoringPatternsEnabled }
+    nonmutating set { defaults.set(newValue, forKey: Key.snoringPatternsEnabled) }
   }
 
   // MARK: - Reading

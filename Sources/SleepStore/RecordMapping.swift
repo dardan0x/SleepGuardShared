@@ -62,12 +62,19 @@ public extension NightRecord {
   }
 
   /// Replaces the events with `events` (a saved night's events are a value).
+  /// An event that stays keeps its clip measurement, which the value lacks.
   func replaceEvents(with events: [NightEvent], in context: ModelContext) {
+    var measurements: [UUID: (data: Data?, version: String)] = [:]
     for old in self.events {
+      measurements[old.id] = (old.clipMeasurementData, old.clipMeasurementVersion)
       context.delete(old)
     }
     self.events = events.map { event in
       let record = NightEventRecord.make(from: event)
+      if let measurement = measurements[event.id] {
+        record.clipMeasurementData = measurement.data
+        record.clipMeasurementVersion = measurement.version
+      }
       context.insert(record)
       return record
     }
