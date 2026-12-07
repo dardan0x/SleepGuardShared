@@ -65,7 +65,9 @@ public enum SnoringPatterns {
     limitations.append(.anyoneInTheRoom)
 
     return .report(SnoringPatternReport(
-      coverage: coverage, dataQuality: dataQuality(of: usable), findings: findings, limitations: limitations))
+      coverage: coverage,
+      nights: usable.map { NightSnoring(start: $0.night.start, share: $0.share) }.sorted { $0.start < $1.start },
+      dataQuality: dataQuality(of: usable), findings: findings, limitations: limitations))
   }
 
   // MARK: - Rules

@@ -37,4 +37,16 @@ struct LocalizableCatalogTests {
     }
     #expect(mismatched.isEmpty, "Keys resolving to something else at runtime: \(mismatched.sorted())")
   }
+
+  /// Snoring Patterns describes sounds. It never names a disease, a risk or a
+  /// likelihood (SleepGuard's ADR 0012).
+  @Test func snoringPatternsMakesNoMedicalClaim() throws {
+    let texts = try Self.catalogEntries().filter { $0.key.lowercased().contains("snoringpatterns") }
+    #expect(texts.count > 40)
+    let banned = ["apnea", "apnoea", "risk", "probab", "likel", "chance", "diagnos", "normal", "healthy", "severe", "score", " ai "]
+    for (key, value) in texts {
+      let text = " \((value ?? "").lowercased()) "
+      #expect(!banned.contains { text.contains($0) }, "\(key): \(text)")
+    }
+  }
 }

@@ -16,6 +16,9 @@ public enum Strings {
   public static var a11ySkipForward15: String { String(localized: "a11y.skipForward15", bundle: .module) }
   public static var a11ySleepScore: String { String(localized: "a11y.sleepScore", bundle: .module) }
   public static var a11ySleepStagesChart: String { String(localized: "a11y.sleepStagesChart", bundle: .module) }
+  public static var a11ySnoringPatternsChart: String { String(localized: "a11y.snoringPatterns.chart", bundle: .module) }
+  public static var a11ySnoringPatternsChartValueFormat: String { String(localized: "a11y.snoringPatterns.chartValue", bundle: .module) }
+  public static var a11ySnoringPatternsLoading: String { String(localized: "a11y.snoringPatterns.loading", bundle: .module) }
   public static var a11ySnoringTimeline: String { String(localized: "a11y.snoringTimeline", bundle: .module) }
   public static var a11ySnoringTimelineValueFormat: String { String(localized: "a11y.snoringTimelineValue", bundle: .module) }
   public static var actionBack: String { String(localized: "action.back", bundle: .module) }
@@ -421,6 +424,57 @@ public enum Strings {
   public static var snoreInterrupterSoundSheet: String { String(localized: "snore.interrupter.sound.sheet", bundle: .module) }
   public static var snoreInterrupterThirtySecondsValueFormat: String { String(localized: "snore.interrupter.thirty.seconds.value", bundle: .module) }
   public static var snoringEventHeaderPlayerView: String { String(localized: "snoring.event.header.player.view", bundle: .module) }
+  public static var snoringPatternsAboutMessage: String { String(localized: "snoringPatterns.about.message", bundle: .module) }
+  public static var snoringPatternsAboutTitle: String { String(localized: "snoringPatterns.about.title", bundle: .module) }
+  public static var snoringPatternsCardSubtitle: String { String(localized: "snoringPatterns.card.subtitle", bundle: .module) }
+  public static var snoringPatternsChangeDetail: String { String(localized: "snoringPatterns.change.detail", bundle: .module) }
+  public static var snoringPatternsChangeLess: String { String(localized: "snoringPatterns.change.less", bundle: .module) }
+  public static var snoringPatternsChangeMore: String { String(localized: "snoringPatterns.change.more", bundle: .module) }
+  public static var snoringPatternsChangeSimilar: String { String(localized: "snoringPatterns.change.similar", bundle: .module) }
+  public static var snoringPatternsChartCaption: String { String(localized: "snoringPatterns.chart.caption", bundle: .module) }
+  public static var snoringPatternsConsistencyDifferentDetail: String { String(localized: "snoringPatterns.consistency.different.detail", bundle: .module) }
+  public static var snoringPatternsConsistencyDifferentTitle: String { String(localized: "snoringPatterns.consistency.different.title", bundle: .module) }
+  public static var snoringPatternsConsistencySimilarDetail: String { String(localized: "snoringPatterns.consistency.similar.detail", bundle: .module) }
+  public static var snoringPatternsConsistencySimilarTitle: String { String(localized: "snoringPatterns.consistency.similar.title", bundle: .module) }
+  public static var snoringPatternsFailedMessage: String { String(localized: "snoringPatterns.failed.message", bundle: .module) }
+  public static var snoringPatternsFailedTitle: String { String(localized: "snoringPatterns.failed.title", bundle: .module) }
+  public static var snoringPatternsIntroHeadline: String { String(localized: "snoringPatterns.intro.headline", bundle: .module) }
+  public static var snoringPatternsIntroMessage: String { String(localized: "snoringPatterns.intro.message", bundle: .module) }
+  public static var snoringPatternsIntroPrivateDetail: String { String(localized: "snoringPatterns.intro.private.detail", bundle: .module) }
+  public static var snoringPatternsIntroPrivateTitle: String { String(localized: "snoringPatterns.intro.private.title", bundle: .module) }
+  public static var snoringPatternsIntroSoundsDetail: String { String(localized: "snoringPatterns.intro.sounds.detail", bundle: .module) }
+  public static var snoringPatternsIntroSoundsTitle: String { String(localized: "snoringPatterns.intro.sounds.title", bundle: .module) }
+  public static var snoringPatternsIntroWindowDetail: String { String(localized: "snoringPatterns.intro.window.detail", bundle: .module) }
+  public static var snoringPatternsIntroWindowTitle: String { String(localized: "snoringPatterns.intro.window.title", bundle: .module) }
+  public static var snoringPatternsLimitInterruptedMany: String { String(localized: "snoringPatterns.limit.interrupted.many", bundle: .module) }
+  public static var snoringPatternsLimitInterruptedOne: String { String(localized: "snoringPatterns.limit.interrupted.one", bundle: .module) }
+  public static var snoringPatternsLimitMelodyMany: String { String(localized: "snoringPatterns.limit.melody.many", bundle: .module) }
+  public static var snoringPatternsLimitMelodyOne: String { String(localized: "snoringPatterns.limit.melody.one", bundle: .module) }
+  public static var snoringPatternsLimitRhythm: String { String(localized: "snoringPatterns.limit.rhythm", bundle: .module) }
+  public static var snoringPatternsLimitRoom: String { String(localized: "snoringPatterns.limit.room", bundle: .module) }
+  public static var snoringPatternsLimitShortMany: String { String(localized: "snoringPatterns.limit.short.many", bundle: .module) }
+  public static var snoringPatternsLimitShortOne: String { String(localized: "snoringPatterns.limit.short.one", bundle: .module) }
+  public static var snoringPatternsQualityDetail: String { String(localized: "snoringPatterns.quality.detail", bundle: .module) }
+  public static var snoringPatternsQualityFair: String { String(localized: "snoringPatterns.quality.fair", bundle: .module) }
+  public static var snoringPatternsQualityGood: String { String(localized: "snoringPatterns.quality.good", bundle: .module) }
+  public static var snoringPatternsQualityLimited: String { String(localized: "snoringPatterns.quality.limited", bundle: .module) }
+  public static var snoringPatternsQualityTitle: String { String(localized: "snoringPatterns.quality.title", bundle: .module) }
+  public static var snoringPatternsReportHeadline: String { String(localized: "snoringPatterns.report.headline", bundle: .module) }
+  public static var snoringPatternsReportHeadlineNone: String { String(localized: "snoringPatterns.report.headline.none", bundle: .module) }
+  public static var snoringPatternsReportNoneMessage: String { String(localized: "snoringPatterns.report.none.message", bundle: .module) }
+  public static var snoringPatternsReportWindow: String { String(localized: "snoringPatterns.report.window", bundle: .module) }
+  public static var snoringPatternsRhythmSteady: String { String(localized: "snoringPatterns.rhythm.steady", bundle: .module) }
+  public static var snoringPatternsRhythmTitle: String { String(localized: "snoringPatterns.rhythm.title", bundle: .module) }
+  public static var snoringPatternsRhythmVaried: String { String(localized: "snoringPatterns.rhythm.varied", bundle: .module) }
+  public static var snoringPatternsSettingsDescription: String { String(localized: "snoringPatterns.settings.description", bundle: .module) }
+  public static var snoringPatternsShareDetail: String { String(localized: "snoringPatterns.share.detail", bundle: .module) }
+  public static var snoringPatternsShareTitle: String { String(localized: "snoringPatterns.share.title", bundle: .module) }
+  public static var snoringPatternsTitle: String { String(localized: "snoringPatterns.title", bundle: .module) }
+  public static var snoringPatternsTurnOff: String { String(localized: "snoringPatterns.turnOff", bundle: .module) }
+  public static var snoringPatternsTurnOn: String { String(localized: "snoringPatterns.turnOn", bundle: .module) }
+  public static var snoringPatternsWaitingHeadline: String { String(localized: "snoringPatterns.waiting.headline", bundle: .module) }
+  public static var snoringPatternsWaitingMessageMany: String { String(localized: "snoringPatterns.waiting.message.many", bundle: .module) }
+  public static var snoringPatternsWaitingMessageOne: String { String(localized: "snoringPatterns.waiting.message.one", bundle: .module) }
   public static var soundDisabledSnoreInterrupterSheet: String { String(localized: "sound.disabled.snore.interrupter.sheet", bundle: .module) }
   public static var soundEnabledSnoreInterrupterSheet: String { String(localized: "sound.enabled.snore.interrupter.sheet", bundle: .module) }
   public static var startTimeEventCard: String { String(localized: "start.time.event.card", bundle: .module) }
