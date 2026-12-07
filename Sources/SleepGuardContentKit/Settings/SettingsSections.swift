@@ -39,6 +39,11 @@ struct SettingsRecordingSection: View {
           icon: "bubble.left.fill", color: theme.palette.accent, title: Strings.settingsDetectSleepTalking,
           isOn: sleepTalking)
       }
+      if let snoringPatterns = values.snoringPatterns {
+        SettingsToggleRow(
+          icon: "chart.bar.fill", color: theme.palette.accent, title: Strings.snoringPatternsTitle,
+          subtitle: Strings.snoringPatternsSettingsDescription, isOn: snoringPatterns)
+      }
       if let preserveRawAudio = values.preserveRawAudio {
         SettingsToggleRow(
           icon: "archivebox.fill", color: theme.palette.accent, title: Strings.settingsPreserveRawAudio,

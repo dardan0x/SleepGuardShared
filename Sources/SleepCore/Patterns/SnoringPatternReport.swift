@@ -10,16 +10,33 @@ public enum SnoringPatternResult: Equatable, Sendable {
 /// on purpose: nothing here says how someone breathes (SleepGuard's ADR 0012).
 public struct SnoringPatternReport: Equatable, Sendable {
   public let coverage: NightCoverage
+  /// The usable nights, oldest first.
+  public let nights: [NightSnoring]
   public let dataQuality: DataQuality
   /// Only findings with numbers behind them, in reading order.
   public let findings: [PatternFinding]
   public let limitations: [PatternLimitation]
 
-  public init(coverage: NightCoverage, dataQuality: DataQuality, findings: [PatternFinding], limitations: [PatternLimitation]) {
+  public init(
+    coverage: NightCoverage, nights: [NightSnoring], dataQuality: DataQuality, findings: [PatternFinding],
+    limitations: [PatternLimitation])
+  {
     self.coverage = coverage
+    self.nights = nights
     self.dataQuality = dataQuality
     self.findings = findings
     self.limitations = limitations
+  }
+}
+
+/// One night's snoring as a share of the time heard, 0...1.
+public struct NightSnoring: Equatable, Sendable {
+  public let start: Date
+  public let share: Double
+
+  public init(start: Date, share: Double) {
+    self.start = start
+    self.share = share
   }
 }
 

@@ -144,6 +144,14 @@ struct SnoringPatternsTests {
     #expect(result.limitations == [.rhythmUnknown, .anyoneInTheRoom])
   }
 
+  // MARK: - The nights
+
+  @Test func usableNightsComeOldestFirst() throws {
+    let result = try report((1...6).map { night(Double($0), share: $0 == 2 ? 0 : 0.1) } + [night(7, hours: 2)])
+    #expect(result.nights.map(\.start) == (1...6).reversed().map { now.addingTimeInterval(-Double($0) * 24 * 3600) })
+    #expect(result.nights.map { $0.share > 0 } == [true, true, true, true, false, true])
+  }
+
   // MARK: - The same everywhere
 
   @Test func orderDoesNotMatter() {

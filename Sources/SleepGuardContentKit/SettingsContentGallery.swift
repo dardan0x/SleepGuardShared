@@ -60,7 +60,8 @@ struct SettingsContentGallery: View {
       recording: SettingsRecording(
         sensitivity: .constant(.medium),
         sleepTalking: everything ? .constant(true) : nil,
-        preserveRawAudio: everything ? .constant(false) : nil),
+        preserveRawAudio: everything ? .constant(false) : nil,
+        snoringPatterns: everything ? .constant(true) : nil),
       profile: everything ? SettingsProfile(onOpen: {}, briefing: .constant(true)) : nil,
       watch: everything ? SettingsWatch(isReachable: false, enhancedTracking: .constant(false)) : nil,
       storage: SettingsStorage(
