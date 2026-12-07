@@ -81,6 +81,7 @@ let package = Package(
     .testTarget(
       name: "SleepStoreTests",
       dependencies: ["SleepStore", "SleepCore"],
+      resources: [.copy("Fixtures")],
       swiftSettings: [.swiftLanguageMode(.v6)]),
     .target(
       name: "SleepAudioKit",

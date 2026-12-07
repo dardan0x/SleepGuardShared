@@ -27,6 +27,8 @@ public struct SleepPreferences: Equatable, Sendable {
   /// The Snore Interrupter: how long it plays, and which sound.
   public var interrupterMode: SnoreInterrupterMode = .never
   public var melodyID = Melody.defaultID
+  /// Measure the snores in saved clips for the Snoring Patterns report.
+  public var snoringPatternsEnabled = false
 
   public init() {}
 

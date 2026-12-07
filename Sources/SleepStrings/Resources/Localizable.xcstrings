@@ -5286,6 +5286,600 @@
           }
         }
       }
+    },
+    "snoringPatterns.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring Patterns"
+          }
+        }
+      }
+    },
+    "snoringPatterns.card.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what your recent nights have in common."
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.headline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what your nights have in common"
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often snoring was recorded, how much of the night it filled, and whether that is changing."
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.window.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses your last %@ days"
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.window.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It needs %@ nights of at least %@ hours."
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.private.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays on your phone"
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.private.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is uploaded."
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.sounds.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describes sounds only"
+          }
+        }
+      }
+    },
+    "snoringPatterns.intro.sounds.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It isn't a medical test."
+          }
+        }
+      }
+    },
+    "snoringPatterns.about.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About this report"
+          }
+        }
+      }
+    },
+    "snoringPatterns.about.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This report describes sounds recorded on your phone. It doesn't measure breathing or oxygen, and it can't tell whether you have, or don't have, a medical condition. If you're worried about your sleep, or often feel tired, talk to a doctor."
+          }
+        }
+      }
+    },
+    "snoringPatterns.turnOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On"
+          }
+        }
+      }
+    },
+    "snoringPatterns.turnOff": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Off Snoring Patterns"
+          }
+        }
+      }
+    },
+    "snoringPatterns.waiting.headline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@ nights recorded"
+          }
+        }
+      }
+    },
+    "snoringPatterns.waiting.message.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record 1 more night of at least %@ hours to see your report. Only the last %@ days count."
+          }
+        }
+      }
+    },
+    "snoringPatterns.waiting.message.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record %@ more nights of at least %@ hours to see your report. Only the last %@ days count."
+          }
+        }
+      }
+    },
+    "snoringPatterns.failed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Load Report"
+          }
+        }
+      }
+    },
+    "snoringPatterns.failed.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong while reading your nights. They're still saved, so you can try again."
+          }
+        }
+      }
+    },
+    "snoringPatterns.report.window": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %@ days"
+          }
+        }
+      }
+    },
+    "snoringPatterns.report.headline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring on %@ of %@ nights"
+          }
+        }
+      }
+    },
+    "snoringPatterns.report.headline.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No snoring recorded on %@ nights"
+          }
+        }
+      }
+    },
+    "snoringPatterns.report.none.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This only means the phone didn't pick any up."
+          }
+        }
+      }
+    },
+    "snoringPatterns.chart.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each bar is a night: how much of it was snoring."
+          }
+        }
+      }
+    },
+    "snoringPatterns.share.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usually %@ of the time recorded"
+          }
+        }
+      }
+    },
+    "snoringPatterns.share.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On nights with snoring. Lowest %@, highest %@."
+          }
+        }
+      }
+    },
+    "snoringPatterns.consistency.similar.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar from night to night"
+          }
+        }
+      }
+    },
+    "snoringPatterns.consistency.similar.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most nights had about the same amount of snoring."
+          }
+        }
+      }
+    },
+    "snoringPatterns.consistency.different.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Different from night to night"
+          }
+        }
+      }
+    },
+    "snoringPatterns.consistency.different.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some nights had much more snoring than others."
+          }
+        }
+      }
+    },
+    "snoringPatterns.change.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More snoring than before"
+          }
+        }
+      }
+    },
+    "snoringPatterns.change.less": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less snoring than before"
+          }
+        }
+      }
+    },
+    "snoringPatterns.change.similar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About as much snoring as before"
+          }
+        }
+      }
+    },
+    "snoringPatterns.change.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last two weeks compared with the two before."
+          }
+        }
+      }
+    },
+    "snoringPatterns.rhythm.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usually %@ seconds from snore to snore"
+          }
+        }
+      }
+    },
+    "snoringPatterns.rhythm.steady": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time between snores was mostly even."
+          }
+        }
+      }
+    },
+    "snoringPatterns.rhythm.varied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time between snores varied."
+          }
+        }
+      }
+    },
+    "snoringPatterns.quality.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data quality"
+          }
+        }
+      }
+    },
+    "snoringPatterns.quality.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much was recorded, not how you slept."
+          }
+        }
+      }
+    },
+    "snoringPatterns.quality.limited": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limited"
+          }
+        }
+      }
+    },
+    "snoringPatterns.quality.fair": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fair"
+          }
+        }
+      }
+    },
+    "snoringPatterns.quality.good": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.short.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 recording was too short to count."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.short.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ recordings were too short to count."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.melody.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On 1 night, the Snore Interrupter paused recording."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.melody.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@ nights, the Snore Interrupter paused recording."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.interrupted.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On 1 night, something interrupted recording, such as a call."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.interrupted.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@ nights, something interrupted recording, such as a call."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.rhythm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too few clips were clear enough to describe the time between snores."
+          }
+        }
+      }
+    },
+    "snoringPatterns.limit.room": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone hears everyone in the room."
+          }
+        }
+      }
+    },
+    "snoringPatterns.settings.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A report on what your recent nights have in common"
+          }
+        }
+      }
+    },
+    "a11y.snoringPatterns.chart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring by night"
+          }
+        }
+      }
+    },
+    "a11y.snoringPatterns.chartValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nights. Lowest %@, highest %@ of the time recorded."
+          }
+        }
+      }
+    },
+    "a11y.snoringPatterns.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading your report"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

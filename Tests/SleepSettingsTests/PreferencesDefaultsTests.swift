@@ -36,6 +36,7 @@ struct PreferencesDefaultsTests {
     preferences.profilePromptDismissCount = 2
     preferences.interrupterMode = .always
     preferences.melodyID = 3
+    preferences.snoringPatternsEnabled = true
 
     store.save(preferences)
 
