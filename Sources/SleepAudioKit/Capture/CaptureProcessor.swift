@@ -30,6 +30,8 @@ final class CaptureProcessor: Sendable {
     /// The FFT runs only when its score is logged (the raw recording is on):
     /// detection's verdict doesn't use it, and it is the costliest step.
     var computesSpectrum = false
+    /// Set while breathing is measured.
+    var breathing: BreathingLevelMeter?
   }
 
   private let state = OSAllocatedUnfairLock(uncheckedState: State())
@@ -37,12 +39,13 @@ final class CaptureProcessor: Sendable {
 
   /// Starts a sound analyzer for buffers of `format` (called at every engine
   /// start, since a new route can bring a new format).
-  func begin(format: AVAudioFormat, computesSpectrum: Bool) {
+  func begin(format: AVAudioFormat, computesSpectrum: Bool, measuresBreathing: Bool = false) {
     let analyzer = classifier.makeAnalyzer(format: format)
     state.withLockUnchecked {
       $0.analyzer = analyzer
       $0.framePosition = 0
       $0.computesSpectrum = computesSpectrum
+      $0.breathing = measuresBreathing ? BreathingLevelMeter(sampleRate: format.sampleRate) : nil
     }
   }
 
@@ -80,7 +83,7 @@ final class CaptureProcessor: Sendable {
     let peakDB = AudioLevels.peakDB(channel)
     let binWidth = Float(buffer.format.sampleRate) / Float(Self.transformSize)
 
-    let spectralScore = state.withLockUnchecked { s in
+    let (spectralScore, breathingDB) = state.withLockUnchecked { s -> (Float, Double?) in
       s.analyzer?.analyze(buffer, atAudioFramePosition: s.framePosition)
       s.framePosition += AVAudioFramePosition(buffer.frameLength)
       if let clip = s.clip {
@@ -101,14 +104,16 @@ final class CaptureProcessor: Sendable {
           s.raw = nil
         }
       }
-      guard s.computesSpectrum, let magnitudes = Self.magnitudes(of: channel, transform: s.transform) else { return Float(0) }
-      return SpectralFeatures(magnitudes: magnitudes, binWidth: binWidth).spectralScore
+      let breathingDB = s.breathing?.level(of: channel)
+      guard s.computesSpectrum, let magnitudes = Self.magnitudes(of: channel, transform: s.transform) else { return (0, breathingDB) }
+      return (SpectralFeatures(magnitudes: magnitudes, binWidth: binWidth).spectralScore, breathingDB)
     }
 
     let confidences = classifier.confidences
     return CaptureSample(
       time: time, db: db, peakDB: peakDB, spectralScore: spectralScore,
-      snoreConfidence: confidences.snore, speechConfidence: confidences.speech)
+      snoreConfidence: confidences.snore, speechConfidence: confidences.speech,
+      breathingDB: breathingDB)
   }
 
   /// `Spectrum.magnitudes` when the transform could be made.

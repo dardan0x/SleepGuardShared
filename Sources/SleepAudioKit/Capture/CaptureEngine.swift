@@ -33,6 +33,7 @@ public final class CaptureEngine {
   /// The engine kept running during the start delay (no listening).
   private var warmEngine: AVAudioEngine?
   private var rawAudioFileName: String?
+  private var measuresBreathing = false
   private var observers: [NSObjectProtocol] = []
   /// Paused for the Snore Interrupter's melody: nothing restarts the engine
   /// until `resume`.
@@ -90,11 +91,13 @@ public final class CaptureEngine {
   /// then `resumed` when listening comes back on its own. With
   /// `rawAudioFileName`, every buffer is also written to that file in the
   /// clips folder (`RawRecording`), and the spectral score is computed.
-  public func start(rawAudioFileName: String? = nil) throws -> AsyncStream<CaptureEvent> {
+  /// With `measuresBreathing`, samples carry `breathingDB`.
+  public func start(rawAudioFileName: String? = nil, measuresBreathing: Bool = false) throws -> AsyncStream<CaptureEvent> {
     stop()
     stopWarmEngine()
     discardClip() // left open by the last night
     self.rawAudioFileName = rawAudioFileName
+    self.measuresBreathing = measuresBreathing
     try activateSession()
     let (stream, continuation) = AsyncStream.makeStream(of: CaptureEvent.self)
     self.continuation = continuation
@@ -200,7 +203,7 @@ public final class CaptureEngine {
     let format = input.outputFormat(forBus: 0)
     guard format.channelCount > 0, format.sampleRate > 0 else { throw AudioCaptureError.invalidFormat }
 
-    processor.begin(format: format, computesSpectrum: rawAudioFileName != nil)
+    processor.begin(format: format, computesSpectrum: rawAudioFileName != nil, measuresBreathing: measuresBreathing)
     let processor = processor
     let continuation = continuation
     input.installTap(onBus: 0, bufferSize: AVAudioFrameCount(CaptureProcessor.transformSize), format: format) { @Sendable buffer, _ in
