@@ -60,6 +60,17 @@ struct CaptureEngineTests {
     #expect(try processor.process(tone(hz: 200), at: .now).spectralScore == 0)
   }
 
+  @Test func breathingIsMeasuredOnlyWhenAsked() throws {
+    let processor = CaptureProcessor()
+    let buffer = try tone(hz: 2000, frames: 4410)
+    processor.begin(format: buffer.format, computesSpectrum: false)
+    #expect(processor.process(buffer, at: .now).breathingDB == nil)
+    processor.begin(format: buffer.format, computesSpectrum: false, measuresBreathing: true)
+    defer { processor.end() }
+    let level = try #require(processor.process(buffer, at: .now).breathingDB)
+    #expect(abs(level - -9.03) < 1)
+  }
+
   @Test func confidencesStartAtZeroWithTheClassifierAttached() throws {
     let processor = CaptureProcessor()
     let buffer = try tone(hz: 200, frames: 4410)

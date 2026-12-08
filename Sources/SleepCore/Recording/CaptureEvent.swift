@@ -17,14 +17,20 @@ public struct CaptureSample: Sendable, Equatable {
   /// consecutive samples repeat them.
   public let snoreConfidence: Float
   public let speechConfidence: Float
+  /// `BreathingLevelMeter`'s level; `nil` unless the engine measures breathing.
+  public let breathingDB: Double?
 
-  public init(time: Date, db: Float, peakDB: Float, spectralScore: Float, snoreConfidence: Float, speechConfidence: Float) {
+  public init(
+    time: Date, db: Float, peakDB: Float, spectralScore: Float, snoreConfidence: Float, speechConfidence: Float,
+    breathingDB: Double? = nil)
+  {
     self.time = time
     self.db = db
     self.peakDB = peakDB
     self.spectralScore = spectralScore
     self.snoreConfidence = snoreConfidence
     self.speechConfidence = speechConfidence
+    self.breathingDB = breathingDB
   }
 
   /// The detection rules' view of this sample.
