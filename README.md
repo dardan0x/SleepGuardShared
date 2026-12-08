@@ -227,6 +227,7 @@ ADRs live with the consumers: SleepGuard [0004](https://github.com/dardan0x/Slee
 | Release | Commit, push, `git tag -a <version> -m "…" && git push origin <version>`. Then, in each app: `sh scripts/bump-shared.sh <version>` and that app's tests |
 | Add a string | Add it to `Sources/SleepStrings/Resources/Strings.txt`, then run `python3 scripts/generate-xcstrings.py` |
 | Change detection | Re-record the goldens deliberately with `sh scripts/record-replay-goldens.sh` and explain the diff |
+| Check the breathing pause finder | `sh scripts/check-breathing-pauses.sh <folder outside this repo> check`: compares it with expert-marked sleep-lab recordings (streams about 25 GB, keeps only levels). Adjust settings with `tune`, never with `check` |
 | Change the schema | `SleepStore`'s records: add properties with defaults only; a breaking change needs a new `SleepStoreSchema` version and migration stage, and both apps take it |
 | Change a stored value | Types marked `StoredValue` are persisted by the apps: add properties only (optional or decoded with a default), never rename or remove a property or raw value, and add a `Tests/SleepCoreTests/Fixtures/StoredValues/<version>/` fixture |
 
