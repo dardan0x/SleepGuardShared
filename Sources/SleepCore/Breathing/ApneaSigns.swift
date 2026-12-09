@@ -18,11 +18,11 @@ public enum ApneaSigns {
   public static let windowDays = 30
   public static let requiredNights = 5
   public static let minimumHeardTime: TimeInterval = 3600
-  static let heardNightsNeeded = 3
-  static let pausesPerHourElevated = 10.0
-  static let appleNightsNeeded = 10
+  public static let heardNightsNeeded = 3
+  public static let pausesPerHourElevated = 10.0
+  public static let appleNightsNeeded = 10
   /// Half or more of the nights, for both sources.
-  static let elevatedShare = 0.5
+  public static let elevatedShare = 0.5
 
   public static func windowStart(now: Date) -> Date {
     now.addingTimeInterval(-Double(windowDays) * 24 * 3600)

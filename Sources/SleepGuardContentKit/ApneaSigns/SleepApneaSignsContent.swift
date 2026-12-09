@@ -1,0 +1,148 @@
+import SleepCore
+import SwiftUI
+import SleepGuardDesignKit
+import SleepStrings
+
+/// The sheet's two parts. The app remembers the last one chosen.
+public enum ApneaSignsSegment: String, CaseIterable, Sendable {
+  case breathing
+  case snoring
+}
+
+/// What the Breathing part shows. "Collecting" is a loaded report whose
+/// outcome is `.notEnoughData`.
+public enum ApneaSignsState: Equatable, Sendable {
+  /// Not turned on yet: the intro and Turn On.
+  case off
+  case loading
+  case loaded(ApneaSignsReport)
+  case failed
+}
+
+/// What the sheet's buttons do. The app owns every effect.
+public struct ApneaSignsActions {
+  let turnOn: () -> Void
+  let turnOff: () -> Void
+  let retry: () -> Void
+  let share: () -> Void
+  let close: () -> Void
+  let snoringTurnOn: () -> Void
+  let snoringTurnOff: () -> Void
+  let snoringRetry: () -> Void
+
+  public init(
+    turnOn: @escaping () -> Void, turnOff: @escaping () -> Void, retry: @escaping () -> Void,
+    share: @escaping () -> Void, close: @escaping () -> Void, snoringTurnOn: @escaping () -> Void,
+    snoringTurnOff: @escaping () -> Void, snoringRetry: @escaping () -> Void)
+  {
+    self.turnOn = turnOn
+    self.turnOff = turnOff
+    self.retry = retry
+    self.share = share
+    self.close = close
+    self.snoringTurnOn = snoringTurnOn
+    self.snoringTurnOff = snoringTurnOff
+    self.snoringRetry = snoringRetry
+  }
+
+  static var none: ApneaSignsActions { ApneaSignsActions(
+    turnOn: {}, turnOff: {}, retry: {}, share: {}, close: {}, snoringTurnOn: {}, snoringTurnOff: {}, snoringRetry: {}) }
+}
+
+/// A page inside the sheet, over the report.
+enum ApneaSignsPage: Equatable {
+  case explainer
+  case placement
+}
+
+/// The Sleep Apnea Signs sheet: Breathing (signs, never a score; ADR 0013)
+/// and Snoring (Snoring Patterns, unchanged; ADR 0012). "What is sleep
+/// apnea?" is one tap away on every screen. Debug builds only for now.
+public struct SleepApneaSignsContent: View {
+  @Binding var segment: ApneaSignsSegment
+  let breathing: ApneaSignsState
+  let snoring: SnoringPatternsState
+  @Binding var usesAppleWatch: Bool
+  let actions: ApneaSignsActions
+  @State private var page: ApneaSignsPage?
+  @Environment(\.theme) private var theme
+
+  public init(
+    segment: Binding<ApneaSignsSegment>, breathing: ApneaSignsState, snoring: SnoringPatternsState,
+    usesAppleWatch: Binding<Bool>, actions: ApneaSignsActions)
+  {
+    _segment = segment
+    self.breathing = breathing
+    self.snoring = snoring
+    _usesAppleWatch = usesAppleWatch
+    self.actions = actions
+  }
+
+  public var body: some View {
+    ScrollView {
+      if let page {
+        ApneaSignsPageView(page: page) { withAnimation { self.page = nil } }
+      } else {
+        ApneaSignsStack(
+          segment: $segment, breathing: breathing, snoring: snoring, usesAppleWatch: $usesAppleWatch,
+          actions: actions, open: { page in withAnimation { self.page = page } })
+      }
+    }
+    .background(theme.palette.bgPrimary.ignoresSafeArea())
+  }
+}
+
+/// The sheet without its scroll view (render tests can't draw a ScrollView).
+struct ApneaSignsStack: View {
+  @Binding var segment: ApneaSignsSegment
+  let breathing: ApneaSignsState
+  let snoring: SnoringPatternsState
+  @Binding var usesAppleWatch: Bool
+  let actions: ApneaSignsActions
+  let open: (ApneaSignsPage) -> Void
+  @Environment(\.theme) private var theme
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 20) {
+      HStack(spacing: 16) {
+        Text(Strings.apneaSignsTitle)
+          .font(theme.typography.font(size: 17, weight: .semibold))
+          .foregroundStyle(theme.palette.textPrimary)
+          .accessibilityAddTraits(.isHeader)
+        Spacer()
+        ApneaSignsIconButton(title: Strings.apneaSignsExplainerTitle, icon: "info.circle") { open(.explainer) }
+        ApneaSignsIconButton(title: Strings.actionClose, icon: "xmark.circle.fill", action: actions.close)
+      }
+      PillPicker(options: ApneaSignsSegment.allCases, selection: $segment) {
+        $0 == .breathing ? Strings.apneaSignsSegmentBreathing : Strings.apneaSignsSegmentSnoring
+      }
+      switch segment {
+      case .breathing:
+        ApneaSignsBreathing(state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, open: open)
+      case .snoring:
+        SnoringPatternsStack(
+          state: snoring, onTurnOn: actions.snoringTurnOn, onTurnOff: actions.snoringTurnOff,
+          onRetry: actions.snoringRetry, onClose: actions.close, showsHeader: false)
+      }
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+}
+
+struct ApneaSignsIconButton: View {
+  let title: String
+  let icon: String
+  let action: () -> Void
+  @Environment(\.theme) private var theme
+
+  var body: some View {
+    Button(action: action) {
+      Label(title, systemImage: icon)
+        .labelStyle(.iconOnly)
+        .font(.system(size: 22))
+        .foregroundStyle(theme.palette.textTertiary)
+    }
+    .buttonStyle(.plain)
+  }
+}
