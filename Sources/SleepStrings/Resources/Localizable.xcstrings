@@ -5309,6 +5309,28 @@
         }
       }
     },
+    "apneaSigns.settings.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen for pauses in your breathing while recording."
+          }
+        }
+      }
+    },
+    "apneaSigns.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs"
+          }
+        }
+      }
+    },
     "snoringPatterns.title": {
       "extractionState": "manual",
       "localizations": {

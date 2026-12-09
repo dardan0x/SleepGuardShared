@@ -43,6 +43,8 @@ public enum Strings {
   public static var actionTryAgain: String { String(localized: "action.tryAgain", bundle: .module) }
   public static var apneaSignsCardSubtitle: String { String(localized: "apneaSigns.card.subtitle", bundle: .module) }
   public static var apneaSignsCardTitle: String { String(localized: "apneaSigns.card.title", bundle: .module) }
+  public static var apneaSignsSettingsDescription: String { String(localized: "apneaSigns.settings.description", bundle: .module) }
+  public static var apneaSignsTitle: String { String(localized: "apneaSigns.title", bundle: .module) }
   public static var avgScoreCalendarStatCardLabel: String { String(localized: "avg.score.calendar.stat.card.label", bundle: .module) }
   public static var briefingGreetingAfternoon: String { String(localized: "briefing.greeting.afternoon", bundle: .module) }
   public static var briefingGreetingAfternoonNoName: String { String(localized: "briefing.greeting.afternoon.noName", bundle: .module) }

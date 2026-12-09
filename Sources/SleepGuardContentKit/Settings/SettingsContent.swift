@@ -117,18 +117,21 @@ public struct SettingsRecording {
   let sleepTalking: Binding<Bool>?
   let preserveRawAudio: Binding<Bool>?
   let snoringPatterns: Binding<Bool>?
+  let apneaSigns: Binding<Bool>?
 
   /// `sleepTalking` when the app detects talking; `preserveRawAudio` in
   /// Debug builds that keep the night's audio and sample log;
-  /// `snoringPatterns` when the app has that report.
+  /// `snoringPatterns` when the app has that report; `apneaSigns` while the
+  /// breathing check is Debug only.
   public init(
     sensitivity: Binding<DetectionSensitivity>, sleepTalking: Binding<Bool>?, preserveRawAudio: Binding<Bool>?,
-    snoringPatterns: Binding<Bool>? = nil)
+    snoringPatterns: Binding<Bool>? = nil, apneaSigns: Binding<Bool>? = nil)
   {
     self.sensitivity = sensitivity
     self.sleepTalking = sleepTalking
     self.preserveRawAudio = preserveRawAudio
     self.snoringPatterns = snoringPatterns
+    self.apneaSigns = apneaSigns
   }
 }
 
