@@ -1,4 +1,6 @@
 #if canImport(UIKit)
+import SleepCore
+import SleepStrings
 import SwiftUI
 import Testing
 @testable import SleepGuardContentKit
@@ -29,6 +31,27 @@ struct ApneaSignsContentTests {
       if let directory {
         try png.write(to: URL(fileURLWithPath: directory).appendingPathComponent("apnea-\(screen.rawValue)-\(name).png"))
       }
+    }
+  }
+
+  /// The doctor's PDF is one page for any report, and is written as a file.
+  @Test(arguments: [ApneaSignsOutcome.signsFound, .notHeardWell])
+  func theDoctorPDFIsOnePage(_ outcome: ApneaSignsOutcome) throws {
+    let report = outcome == .signsFound
+      ? ApneaSignsSheetGallery.found : ApneaSignsSheetGallery.report(.notHeardWell, [nil, 4, nil, nil, nil])
+    let date = ApneaSignsSheetGallery.now
+    let data = ApneaSignsPDF.render(report, appName: "SleepGuard", date: date)
+    let document = try #require(CGPDFDocument(CGDataProvider(data: data as CFData)!))
+    #expect(document.numberOfPages == 1)
+    let notes = ApneaSignsText.pdfNotes(report)
+    #expect(notes.contains(Strings.apneaSignsAppleNoneTitle) == (report.apple == nil))
+    let url = try ApneaSignsPDF.write(report, appName: "SleepGuard", date: date, to: FileManager.default.temporaryDirectory)
+    #expect(url.lastPathComponent.hasPrefix("SleepGuard-Sleep-Apnea-Signs-"))
+    if let directory = ProcessInfo.processInfo.environment["DESIGN_KIT_RENDER_DIR"] {
+      let renderer = ImageRenderer(content: ApneaSignsPDFPage(report: report, appName: "SleepGuard", date: date))
+      renderer.scale = 2
+      try #require(renderer.uiImage?.pngData()).write(
+        to: URL(fileURLWithPath: directory).appendingPathComponent("apnea-pdf-\(report.outcome).png"))
     }
   }
 

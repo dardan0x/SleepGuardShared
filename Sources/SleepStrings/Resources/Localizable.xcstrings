@@ -6497,6 +6497,50 @@
         }
       }
     },
+    "apneaSigns.pdf.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Sleep Apnea Signs"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each night"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it couldn't hear"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by %@ from sounds recorded by a phone. Not a diagnosis. Pauses are counted per hour of breathing heard, not the way a sleep test counts them."
+          }
+        }
+      }
+    },
     "apneaSigns.card.subtitle": {
       "extractionState": "manual",
       "localizations": {
