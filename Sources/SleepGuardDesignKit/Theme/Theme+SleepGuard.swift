@@ -12,6 +12,7 @@ public extension Theme {
       accent: Color(hex: "#5E9CFF"),
       destructive: Color(hex: "#FF453A"),
       border: Color(hex: "#38383A"),
+      highlight: Color(hex: "#2F5FE8"),
       scoreGreen: Color(hex: "#30D158"),
       scoreAmber: Color(hex: "#FF9F0A"),
       scoreRed: Color(hex: "#FF453A"),
