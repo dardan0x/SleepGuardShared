@@ -19,6 +19,9 @@ public struct Night: Sendable, Equatable, Identifiable {
   /// From Apple Health, when available. Empty otherwise.
   public var sleepStages: [SleepStageSegment]
   public var endReason: EndReason
+  /// What the microphone heard of breathing (Sleep Apnea Signs). `nil`: the
+  /// check was off.
+  public var breathing: NightBreathing?
 
   public init(
     id: UUID = UUID(),
@@ -29,7 +32,8 @@ public struct Night: Sendable, Equatable, Identifiable {
     events: [NightEvent] = [],
     recordingGaps: [RecordingGap] = [],
     sleepStages: [SleepStageSegment] = [],
-    endReason: EndReason = .stopped)
+    endReason: EndReason = .stopped,
+    breathing: NightBreathing? = nil)
   {
     precondition(end >= start, "A session can't end before it starts")
     self.id = id
@@ -41,6 +45,7 @@ public struct Night: Sendable, Equatable, Identifiable {
     self.recordingGaps = recordingGaps
     self.sleepStages = sleepStages
     self.endReason = endReason
+    self.breathing = breathing
   }
 
   /// End − start, recording gaps included.

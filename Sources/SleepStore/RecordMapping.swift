@@ -11,7 +11,13 @@ public extension NightRecord {
     Night(
       id: id, start: start, end: max(end, start), averageDB: averageDB, peakDB: peakDB,
       events: events.map(\.event).sorted { $0.start < $1.start },
-      recordingGaps: recordingGaps, sleepStages: sleepStages, endReason: endReason)
+      recordingGaps: recordingGaps, sleepStages: sleepStages, endReason: endReason, breathing: breathing)
+  }
+
+  /// `nil` when the check was off, or the data can't be read.
+  var breathing: NightBreathing? {
+    get { breathingData.flatMap { try? JSONDecoder().decode(NightBreathing.self, from: $0) } }
+    set { breathingData = newValue.flatMap { try? JSONEncoder().encode($0) } }
   }
 
   /// The stored summary; doesn't read `events`.
@@ -30,6 +36,7 @@ public extension NightRecord {
     endReason = night.endReason
     recordingGaps = night.recordingGaps
     sleepStages = night.sleepStages
+    breathing = night.breathing
   }
 
   func update(from summary: NightSummary, scoreVersion: String) {
