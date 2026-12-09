@@ -5287,6 +5287,28 @@
         }
       }
     },
+    "apneaSigns.card.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let your phone listen for pauses in your breathing."
+          }
+        }
+      }
+    },
+    "apneaSigns.card.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs?"
+          }
+        }
+      }
+    },
     "snoringPatterns.title": {
       "extractionState": "manual",
       "localizations": {
