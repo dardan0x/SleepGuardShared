@@ -29,13 +29,15 @@ public struct PreferencesDefaults: Sendable {
     public static let melodyID = "snoreInterrupterMelodyID"
     public static let snoringPatternsEnabled = "snoringPatternsEnabled"
     public static let apneaSignsEnabled = "apneaSignsEnabled"
+    public static let apneaSignsShowsSnoring = "apneaSignsShowsSnoring"
+    public static let apneaSignsUsesAppleWatch = "apneaSignsUsesAppleWatch"
 
     /// Every key, for clearing them all.
     public static let all = [
       sensitivity, detectSleepTalking, preserveRawAudio, recordingDelayMinutes, limitStorage, storageLimitMB,
       limitDays, maxDays, syncToHealth, briefingEnabled, hasCompletedProfile, hasCompletedOnboarding,
       lastBriefingShown, profilePromptDismissCount, interrupterMode, melodyID,
-      snoringPatternsEnabled, apneaSignsEnabled,
+      snoringPatternsEnabled, apneaSignsEnabled, apneaSignsShowsSnoring, apneaSignsUsesAppleWatch,
     ]
   }
 
@@ -74,6 +76,8 @@ public struct PreferencesDefaults: Sendable {
     preferences.melodyID = melodyID
     preferences.snoringPatternsEnabled = snoringPatternsEnabled
     preferences.apneaSignsEnabled = apneaSignsEnabled
+    preferences.apneaSignsShowsSnoring = apneaSignsShowsSnoring
+    preferences.apneaSignsUsesAppleWatch = apneaSignsUsesAppleWatch
     return preferences
   }
 
@@ -96,6 +100,8 @@ public struct PreferencesDefaults: Sendable {
     melodyID = preferences.melodyID
     snoringPatternsEnabled = preferences.snoringPatternsEnabled
     apneaSignsEnabled = preferences.apneaSignsEnabled
+    apneaSignsShowsSnoring = preferences.apneaSignsShowsSnoring
+    apneaSignsUsesAppleWatch = preferences.apneaSignsUsesAppleWatch
   }
 
   /// Back to every default (delete all data).
@@ -199,6 +205,16 @@ public struct PreferencesDefaults: Sendable {
   public var apneaSignsEnabled: Bool {
     get { bool(Key.apneaSignsEnabled) ?? Self.fallback.apneaSignsEnabled }
     nonmutating set { defaults.set(newValue, forKey: Key.apneaSignsEnabled) }
+  }
+
+  public var apneaSignsShowsSnoring: Bool {
+    get { bool(Key.apneaSignsShowsSnoring) ?? Self.fallback.apneaSignsShowsSnoring }
+    nonmutating set { defaults.set(newValue, forKey: Key.apneaSignsShowsSnoring) }
+  }
+
+  public var apneaSignsUsesAppleWatch: Bool {
+    get { bool(Key.apneaSignsUsesAppleWatch) ?? Self.fallback.apneaSignsUsesAppleWatch }
+    nonmutating set { defaults.set(newValue, forKey: Key.apneaSignsUsesAppleWatch) }
   }
 
   // MARK: - Reading
