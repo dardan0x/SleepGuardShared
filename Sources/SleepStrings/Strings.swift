@@ -118,6 +118,10 @@ public enum Strings {
   public static var apneaSignsLimitMisses: String { String(localized: "apneaSigns.limit.misses", bundle: .module) }
   public static var apneaSignsLimitQuietMany: String { String(localized: "apneaSigns.limit.quietMany", bundle: .module) }
   public static var apneaSignsLimitQuietOne: String { String(localized: "apneaSigns.limit.quietOne", bundle: .module) }
+  public static var apneaSignsPdfFooter: String { String(localized: "apneaSigns.pdf.footer", bundle: .module) }
+  public static var apneaSignsPdfNights: String { String(localized: "apneaSigns.pdf.nights", bundle: .module) }
+  public static var apneaSignsPdfNotes: String { String(localized: "apneaSigns.pdf.notes", bundle: .module) }
+  public static var apneaSignsPdfTitle: String { String(localized: "apneaSigns.pdf.title", bundle: .module) }
   public static var apneaSignsPlacementClose: String { String(localized: "apneaSigns.placement.close", bundle: .module) }
   public static var apneaSignsPlacementDistance: String { String(localized: "apneaSigns.placement.distance", bundle: .module) }
   public static var apneaSignsPlacementFar: String { String(localized: "apneaSigns.placement.far", bundle: .module) }

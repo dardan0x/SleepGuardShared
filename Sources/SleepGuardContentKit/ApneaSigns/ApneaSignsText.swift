@@ -108,6 +108,18 @@ enum ApneaSignsText {
     return BriefingText.fill(Strings.apneaSignsSnoringContext, "\(report.snoringNights)", "\(report.coverage.recorded)")
   }
 
+  /// The PDF's notes under the signs: Apple's notification and credit, or
+  /// that no Watch data was found; then any disagreement and snoring.
+  static func pdfNotes(_ report: ApneaSignsReport) -> [String] {
+    var notes: [String] = if let apple = report.apple {
+      (apple.notified.map { [notified($0)] } ?? []) + [Strings.apneaSignsAppleCredit]
+    } else {
+      [Strings.apneaSignsAppleNoneTitle]
+    }
+    notes += [disagreement(report), snoring(report)].compactMap(\.self)
+    return notes
+  }
+
   static func limitation(_ limitation: ApneaLimitation) -> String {
     switch limitation {
     case let .quietNights(count):
