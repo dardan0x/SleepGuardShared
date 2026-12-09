@@ -19,6 +19,19 @@ struct ApneaSignsContentTests {
     }
   }
 
+  /// Every screen of the sheet draws, in both themes.
+  @Test(arguments: ApneaSignsSheetGallery.Screen.allCases)
+  func sheetRenders(_ screen: ApneaSignsSheetGallery.Screen) throws {
+    let directory = ProcessInfo.processInfo.environment["DESIGN_KIT_RENDER_DIR"]
+    for (name, theme) in [("sleepguard", Theme.sleepGuard), ("alternate", Theme.previewAlternate)] {
+      let png = try render(ApneaSignsSheetGallery(screen: screen).environment(\.theme, theme))
+      #expect(png.count > 1000)
+      if let directory {
+        try png.write(to: URL(fileURLWithPath: directory).appendingPathComponent("apnea-\(screen.rawValue)-\(name).png"))
+      }
+    }
+  }
+
   private func render(_ view: some View) throws -> Data {
     let renderer = ImageRenderer(content: view.frame(width: 390))
     renderer.scale = 2
