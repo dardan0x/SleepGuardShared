@@ -93,4 +93,18 @@ struct CheckpointSpectrumTests {
     #expect(back.events.first?.dominantFrequency == 150)
     #expect(back.events.first?.lowFreqRatio == 0.6)
   }
+
+  /// A crash-recovered night keeps what was heard of its breathing; a file
+  /// written before (no `breathing` key) reads as the check being off.
+  @Test func breathingSurvivesTheCheckpoint() throws {
+    let start = Date(timeIntervalSince1970: 1_000)
+    let breathing = NightBreathing(
+      version: "1", heard: [.init(start: 10, end: 400)], pauses: [.init(start: 100, end: 118)])
+    let night = Night(start: start, end: start.addingTimeInterval(600), breathing: breathing)
+    #expect(try NightCheckpoint.decode(NightCheckpoint.encode(night)).breathing == breathing)
+
+    let without = try NightCheckpoint.encode(Night(start: start, end: start.addingTimeInterval(600)))
+    #expect(!String(decoding: without, as: UTF8.self).contains("breathing"))
+    #expect(try NightCheckpoint.decode(without).breathing == nil)
+  }
 }

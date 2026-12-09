@@ -22,6 +22,9 @@ public final class NightRecord {
   public var recordingGaps: [RecordingGap] = []
   /// From Apple Health; empty when there are none.
   public var sleepStages: [SleepStageSegment] = []
+  /// `NightBreathing` as JSON (Sleep Apnea Signs); read it through
+  /// `breathing`. `nil`: the check was off.
+  public var breathingData: Data?
 
   // The summary, stored so lists never read events (faulting them has
   // crashed). Written by `refreshSummary(using:)`.

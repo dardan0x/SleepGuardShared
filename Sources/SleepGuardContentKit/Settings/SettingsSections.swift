@@ -44,6 +44,11 @@ struct SettingsRecordingSection: View {
           icon: "chart.bar.fill", color: theme.palette.accent, title: Strings.snoringPatternsTitle,
           subtitle: Strings.snoringPatternsSettingsDescription, isOn: snoringPatterns)
       }
+      if let apneaSigns = values.apneaSigns {
+        SettingsToggleRow(
+          icon: "lungs.fill", color: theme.palette.highlight, title: Strings.apneaSignsTitle,
+          subtitle: Strings.apneaSignsSettingsDescription, isOn: apneaSigns)
+      }
       if let preserveRawAudio = values.preserveRawAudio {
         SettingsToggleRow(
           icon: "archivebox.fill", color: theme.palette.accent, title: Strings.settingsPreserveRawAudio,

@@ -40,6 +40,19 @@ struct SleepStoreTests {
     #expect(Set(back.events.map(\.id)) == Set(value.events.map(\.id)))
   }
 
+  @Test func breathingIsStoredWithTheNight() throws {
+    let context = try context()
+    var value = night()
+    value.breathing = NightBreathing(
+      version: "1", heard: [.init(start: 60, end: 3600)], pauses: [.init(start: 600, end: 615)])
+    context.insert(NightRecord.make(from: value))
+    let off = night(events: 0)
+    context.insert(NightRecord.make(from: off))
+    try context.save()
+    #expect(try SleepStore.night(id: value.id, in: context)?.night.breathing == value.breathing)
+    #expect(try SleepStore.night(id: off.id, in: context)?.breathingData == nil)
+  }
+
   @Test func unknownRawValuesReadAsTheSafestDefault() {
     let event = NightEventRecord()
     event.categoryRawValue = "humming"

@@ -83,6 +83,8 @@ public actor NightCheckpoint {
     let recordingGaps: [RecordingGap]
     let sleepStages: [SleepStageSegment]?
     let endReason: String
+    /// Optional: files written before 0.39.0 don't have it.
+    let breathing: NightBreathing?
 
     init(_ night: Night) {
       id = night.id
@@ -101,6 +103,7 @@ public actor NightCheckpoint {
       recordingGaps = night.recordingGaps
       sleepStages = night.sleepStages
       endReason = night.endReason.rawValue
+      breathing = night.breathing
     }
 
     var night: Night {
@@ -118,7 +121,8 @@ public actor NightCheckpoint {
         }.sorted { $0.start < $1.start },
         recordingGaps: recordingGaps,
         sleepStages: sleepStages ?? [],
-        endReason: Night.EndReason(rawValue: endReason) ?? .stopped)
+        endReason: Night.EndReason(rawValue: endReason) ?? .stopped,
+        breathing: breathing)
     }
   }
 }
