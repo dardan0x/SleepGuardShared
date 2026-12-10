@@ -6008,7 +6008,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pause is counted when your breathing was clearly heard, then went quiet for 10 seconds to 2 minutes, then came back clearly louder. Quiet alone never counts, because it might only mean the phone couldn't hear you. A break in recording, like a call, never counts."
+            "value": "A pause is counted when your breathing was clearly heard, then went quiet for 10 seconds to a minute, then came back clearly louder. Quiet alone never counts, because it might only mean the phone couldn't hear you. A break in recording, like a call, never counts."
           }
         }
       }
