@@ -8,10 +8,12 @@ public import Foundation
 /// A break in the levels (a melody, a call) starts over, so no pause spans it.
 ///
 /// Every threshold is an engineering choice, not a clinical one. They were
-/// tuned on 16 patients of the PSG-Audio sleep-lab recordings.
+/// tuned on 16 patients of the PSG-Audio sleep-lab recordings. Pauses end at
+/// 60 s: scored apneas that long are rare (under 2% in three datasets), and
+/// longer quiet was mostly not one (F29, 2026-12-10).
 public struct BreathingPauseFinder: Sendable {
   /// Raise it when the same night would give another result.
-  public static let version = "1"
+  public static let version = "2"
 
   struct Settings: Sendable {
     /// The room's level is a low percentile of this much recent sound.
@@ -24,7 +26,7 @@ public struct BreathingPauseFinder: Sendable {
     /// Breaths in a rhythm are at most this far apart, start to start.
     var longestInterval: TimeInterval = 8
     var breathsBefore = 3
-    var pause: ClosedRange<TimeInterval> = 10...120
+    var pause: ClosedRange<TimeInterval> = 10...60
     /// The sound that ends a pause is at least this far over the room.
     var returnRise = 15.0
   }

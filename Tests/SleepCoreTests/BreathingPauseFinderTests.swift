@@ -66,8 +66,8 @@ struct BreathingPauseFinderTests {
     #expect(result(breaths: rhythm(20..<200) + rhythm(225..<380), rise: 20, loud: [225: 10]).pauses.isEmpty)
   }
 
-  @Test(arguments: [(6.0, 0), (30, 1), (110, 1), (140, 0)])
-  func aPauseLastsTenSecondsToTwoMinutes(_ quiet: Double, _ expected: Int) {
+  @Test(arguments: [(6.0, 0), (30, 1), (55, 1), (75, 0), (140, 0)])
+  func aPauseLastsTenSecondsToAMinute(_ quiet: Double, _ expected: Int) {
     let breaths = rhythm(20..<200)
     let end = (breaths.last ?? 0) + 1.5 + quiet
     #expect(result(seconds: 500, breaths: breaths + rhythm(end..<480)).pauses.count == expected)
