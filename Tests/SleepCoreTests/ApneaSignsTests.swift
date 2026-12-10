@@ -38,6 +38,39 @@ struct ApneaSignsTests {
     ApneaSigns.make(from: nights, apple: apple, now: now)
   }
 
+  // MARK: - What the apps read
+
+  /// Sleep stages are asked only for nights that count and have none; Apple's
+  /// data once, for the window.
+  @Test func withAppleWatchOnlyMissingStagesAreRead() async {
+    let awake = [SleepStageSegment(stage: .awake, startOffset: 0, duration: 600)]
+    let nights = [night(1), night(2, awake: awake), night(40), night(3, version: "old")]
+    var asked: [Date] = []
+    var appleFrom: Date?
+
+    let report = await ApneaSigns.report(
+      on: nights, usesAppleWatch: true, now: now,
+      stages: { night in asked.append(night.start); return awake },
+      apple: { from, _ in appleFrom = from; return apple(10, elevated: 6) })
+
+    #expect(asked == [nights[0].start])
+    #expect(appleFrom == ApneaSigns.windowStart(now: now))
+    var expected = nights
+    expected[0].sleepStages = awake
+    #expect(report == make(expected, apple: apple(10, elevated: 6)))
+  }
+
+  @Test func withoutAppleWatchNothingIsRead() async {
+    var read = false
+    let report = await ApneaSigns.report(
+      on: nights(5), usesAppleWatch: false, now: now,
+      stages: { _ in read = true; return [] },
+      apple: { _, _ in read = true; return .none })
+
+    #expect(!read)
+    #expect(report == make(nights(5)))
+  }
+
   // MARK: - Missing data is never "no signs"
 
   @Test func nothingRecordedIsNotEnoughData() {

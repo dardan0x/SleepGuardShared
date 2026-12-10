@@ -28,11 +28,34 @@ public enum ApneaSigns {
     now.addingTimeInterval(-Double(windowDays) * 24 * 3600)
   }
 
+  /// The report as each app shows it. With Apple Watch data on, the nights
+  /// that count and have no sleep stages get them from `stages` (to leave
+  /// time awake out), and Apple's own breathing data comes from `apple`. Off,
+  /// neither is asked. Nothing read is stored: the apps pass Health reads.
+  public static func report(
+    on nights: [Night], usesAppleWatch: Bool, now: Date,
+    stages: (Night) async -> [SleepStageSegment],
+    apple: (_ from: Date, _ to: Date) async -> AppleBreathingData,
+    isolation: isolated (any Actor)? = #isolation) async -> ApneaSignsReport
+  {
+    guard usesAppleWatch else { return make(from: nights, apple: .none, now: now) }
+    let since = windowStart(now: now)
+    var nights = nights
+    for index in nights.indices where counts(nights[index], since: since, now: now) && nights[index].sleepStages.isEmpty {
+      nights[index].sleepStages = await stages(nights[index])
+    }
+    return await make(from: nights, apple: apple(since, now), now: now)
+  }
+
+  private static func counts(_ night: Night, since: Date, now: Date) -> Bool {
+    (since...now).contains(night.start) && night.breathing?.version == BreathingPauseFinder.version
+  }
+
   /// `nights` in any order: those outside the window, recorded with the check
   /// off or by another `BreathingPauseFinder.version` are left out.
   public static func make(from nights: [Night], apple: AppleBreathingData, now: Date) -> ApneaSignsReport {
     let window = windowStart(now: now)...now
-    let measured = nights.filter { window.contains($0.start) && $0.breathing?.version == BreathingPauseFinder.version }
+    let measured = nights.filter { counts($0, since: window.lowerBound, now: now) }
       .sorted { $0.start < $1.start }
     let phone = measured.map(NightPauses.init)
     let heard = phone.filter { $0.perHour != nil }
