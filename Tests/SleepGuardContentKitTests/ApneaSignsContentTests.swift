@@ -34,6 +34,16 @@ struct ApneaSignsContentTests {
     }
   }
 
+  /// Without Snoring Patterns the sheet is Breathing only, whatever part was
+  /// last chosen: no picker, so it differs from the intro with one.
+  @Test func withoutSnoringThereIsOnlyBreathing() throws {
+    let only = try render(ApneaSignsSheetGallery(screen: .breathingOnly).environment(\.theme, .sleepGuard))
+    let picker = try render(ApneaSignsSheetGallery(screen: .intro).environment(\.theme, .sleepGuard))
+    let snoring = try render(ApneaSignsSheetGallery(screen: .snoring).environment(\.theme, .sleepGuard))
+    #expect(only != picker)
+    #expect(only != snoring)
+  }
+
   /// The doctor's PDF is one page for any report, and is written as a file.
   @Test(arguments: [ApneaSignsOutcome.signsFound, .notHeardWell])
   func theDoctorPDFIsOnePage(_ outcome: ApneaSignsOutcome) throws {

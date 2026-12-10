@@ -57,18 +57,19 @@ enum ApneaSignsPage: Equatable {
 
 /// The Sleep Apnea Signs sheet: Breathing (signs, never a score; ADR 0013)
 /// and Snoring (Snoring Patterns, unchanged; ADR 0012). "What is sleep
-/// apnea?" is one tap away on every screen. Debug builds only for now.
+/// apnea?" is one tap away on every screen. `snoring` is `nil` when the app
+/// has Snoring Patterns off: then there is only Breathing, without a picker.
 public struct SleepApneaSignsContent: View {
   @Binding var segment: ApneaSignsSegment
   let breathing: ApneaSignsState
-  let snoring: SnoringPatternsState
+  let snoring: SnoringPatternsState?
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
   @State private var page: ApneaSignsPage?
   @Environment(\.theme) private var theme
 
   public init(
-    segment: Binding<ApneaSignsSegment>, breathing: ApneaSignsState, snoring: SnoringPatternsState,
+    segment: Binding<ApneaSignsSegment>, breathing: ApneaSignsState, snoring: SnoringPatternsState?,
     usesAppleWatch: Binding<Bool>, actions: ApneaSignsActions)
   {
     _segment = segment
@@ -96,7 +97,7 @@ public struct SleepApneaSignsContent: View {
 struct ApneaSignsStack: View {
   @Binding var segment: ApneaSignsSegment
   let breathing: ApneaSignsState
-  let snoring: SnoringPatternsState
+  let snoring: SnoringPatternsState?
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
   let open: (ApneaSignsPage) -> Void
@@ -113,16 +114,17 @@ struct ApneaSignsStack: View {
         ApneaSignsIconButton(title: Strings.apneaSignsExplainerTitle, icon: "info.circle") { open(.explainer) }
         ApneaSignsIconButton(title: Strings.actionClose, icon: "xmark.circle.fill", action: actions.close)
       }
-      PillPicker(options: ApneaSignsSegment.allCases, selection: $segment) {
-        $0 == .breathing ? Strings.apneaSignsSegmentBreathing : Strings.apneaSignsSegmentSnoring
+      if let snoring {
+        PillPicker(options: ApneaSignsSegment.allCases, selection: $segment) {
+          $0 == .breathing ? Strings.apneaSignsSegmentBreathing : Strings.apneaSignsSegmentSnoring
+        }
       }
-      switch segment {
-      case .breathing:
-        ApneaSignsBreathing(state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, open: open)
-      case .snoring:
+      if let snoring, segment == .snoring {
         SnoringPatternsStack(
           state: snoring, onTurnOn: actions.snoringTurnOn, onTurnOff: actions.snoringTurnOff,
           onRetry: actions.snoringRetry, onClose: actions.close, showsHeader: false)
+      } else {
+        ApneaSignsBreathing(state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, open: open)
       }
     }
     .padding(20)
