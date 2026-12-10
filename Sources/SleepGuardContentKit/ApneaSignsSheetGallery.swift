@@ -20,6 +20,8 @@ struct ApneaSignsSheetGallery: View {
     case explainer
     case placementFar
     case snoring
+    /// Snoring Patterns off in the app: Breathing only, no picker.
+    case breathingOnly
   }
 
   let screen: Screen
@@ -85,6 +87,10 @@ struct ApneaSignsSheetGallery: View {
         ApneaSignsStack(
           segment: .constant(.snoring), breathing: .off,
           snoring: .loaded(.report(SnoringPatternsContentGallery.report)), usesAppleWatch: $usesAppleWatch,
+          actions: .none, open: { _ in })
+      case .breathingOnly:
+        ApneaSignsStack(
+          segment: .constant(.snoring), breathing: .off, snoring: nil, usesAppleWatch: $usesAppleWatch,
           actions: .none, open: { _ in })
       }
     }
