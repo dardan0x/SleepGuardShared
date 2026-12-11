@@ -115,6 +115,56 @@ struct CaptureEngineTests {
     #expect(abs(duration - 2) < 0.1)
   }
 
+  @Test func pauseAudioIsKeptOnlyWhileBreathingIsMeasured() throws {
+    let processor = CaptureProcessor()
+    let buffer = try tone(hz: 200, frames: 44100)
+    let begin = Date(timeIntervalSinceReferenceDate: 0)
+    processor.begin(format: buffer.format, computesSpectrum: false)
+    _ = processor.process(buffer, at: begin.addingTimeInterval(1))
+    #expect(processor.pauseAudio(from: begin, to: begin.addingTimeInterval(1)) == nil)
+
+    processor.begin(format: buffer.format, computesSpectrum: false, measuresBreathing: true)
+    defer { processor.end() }
+    _ = processor.process(buffer, at: begin.addingTimeInterval(1))
+    _ = processor.process(buffer, at: begin.addingTimeInterval(2))
+    let audio = try #require(processor.pauseAudio(from: begin.addingTimeInterval(0.5), to: begin.addingTimeInterval(2)))
+    #expect(audio.sampleRate == 22050)
+    #expect(abs(Double(audio.samples.count) - 1.5 * 22050) < 2)
+  }
+
+  @Test func aNewEngineStartForgetsTheAudioBeforeIt() throws {
+    let processor = CaptureProcessor()
+    let buffer = try tone(hz: 200, frames: 44100)
+    let begin = Date(timeIntervalSinceReferenceDate: 0)
+    processor.begin(format: buffer.format, computesSpectrum: false, measuresBreathing: true)
+    defer { processor.end() }
+    _ = processor.process(buffer, at: begin.addingTimeInterval(1))
+    // The Snore Interrupter's melody, a call or a route change restarts the engine.
+    processor.begin(format: buffer.format, computesSpectrum: false, measuresBreathing: true)
+    _ = processor.process(buffer, at: begin.addingTimeInterval(30))
+    #expect(processor.pauseAudio(from: begin.addingTimeInterval(0.5), to: begin.addingTimeInterval(30)) == nil)
+  }
+
+  @Test func savedPauseAudioCompressesToAClipOfItsLength() async throws {
+    let raw = temporaryURL("caf")
+    let compressed = temporaryURL("m4a")
+    defer {
+      try? FileManager.default.removeItem(at: raw)
+      try? FileManager.default.removeItem(at: compressed)
+    }
+    let samples = (0..<(22050 * 3)).map { Float(0.3 * sin(2 * Double.pi * 200 * Double($0) / 22050)) }
+    try CaptureEngine.write(samples, sampleRate: 22050, to: raw)
+    #expect(await ClipCompressor.compress(from: raw, to: compressed))
+    let duration = try await AVURLAsset(url: compressed).load(.duration).seconds
+    #expect(abs(duration - 3) < 0.1)
+  }
+
+  @MainActor
+  @Test func aPauseClipNeedsBreathingToBeMeasured() async {
+    let capture = CaptureEngine(clipsDirectory: FileManager.default.temporaryDirectory)
+    #expect(await capture.savePauseClip(from: .now.addingTimeInterval(-20), to: .now, id: UUID()) == nil)
+  }
+
   @MainActor
   @Test func aClipNeedsTheCaptureToBeListening() {
     let capture = CaptureEngine(clipsDirectory: FileManager.default.temporaryDirectory)

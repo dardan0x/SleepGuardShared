@@ -32,6 +32,8 @@ final class CaptureProcessor: Sendable {
     var computesSpectrum = false
     /// Set while breathing is measured.
     var breathing: BreathingLevelMeter?
+    /// The last seconds of audio, while breathing is measured (pause clips).
+    var pauseRing: PauseAudioRing?
   }
 
   private let state = OSAllocatedUnfairLock(uncheckedState: State())
@@ -46,6 +48,7 @@ final class CaptureProcessor: Sendable {
       $0.framePosition = 0
       $0.computesSpectrum = computesSpectrum
       $0.breathing = measuresBreathing ? BreathingLevelMeter(sampleRate: format.sampleRate) : nil
+      $0.pauseRing = measuresBreathing ? PauseAudioRing(inputRate: format.sampleRate) : nil
     }
   }
 
@@ -72,6 +75,15 @@ final class CaptureProcessor: Sendable {
 
   func closeRaw() {
     state.withLockUnchecked { $0.raw = nil }
+  }
+
+  /// The audio between two times since the last `begin`, when breathing is
+  /// measured and all of it is still held.
+  func pauseAudio(from start: Date, to end: Date) -> (samples: [Float], sampleRate: Double)? {
+    state.withLockUnchecked { s in
+      guard let ring = s.pauseRing, let samples = ring.audio(from: start, to: end) else { return nil }
+      return (samples, ring.sampleRate)
+    }
   }
 
   /// Runs on the tap's thread for every buffer.
@@ -105,6 +117,7 @@ final class CaptureProcessor: Sendable {
         }
       }
       let breathingDB = s.breathing?.level(of: channel)
+      s.pauseRing?.append(channel, endingAt: time)
       guard s.computesSpectrum, let magnitudes = Self.magnitudes(of: channel, transform: s.transform) else { return (0, breathingDB) }
       return (SpectralFeatures(magnitudes: magnitudes, binWidth: binWidth).spectralScore, breathingDB)
     }
