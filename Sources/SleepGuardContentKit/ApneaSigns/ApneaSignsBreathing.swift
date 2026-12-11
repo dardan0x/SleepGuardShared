@@ -4,22 +4,27 @@ import SleepGuardDesignKit
 import SleepStrings
 
 /// The Breathing part: intro, collecting, report or failure. "When to see a
-/// doctor" shows whatever the result.
+/// doctor" shows whatever the result. Locked: the notice first, and nothing
+/// that turns it on or off or asks to keep recording.
 struct ApneaSignsBreathing: View {
   let state: ApneaSignsState
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
   var pauseClips: [ApneaPauseClip] = []
   var playingClip: String?
+  var lock: ApneaSignsLock?
   let open: (ApneaSignsPage) -> Void
   @Environment(\.theme) private var theme
 
   var body: some View {
     VStack(alignment: .leading, spacing: 24) {
+      if let lock { ApneaSignsLockNotice(lock: lock, hasReport: state != .off) }
       switch state {
       case .off:
-        ApneaSignsIntro(usesAppleWatch: $usesAppleWatch, open: open)
-        SnoringPatternsButton(title: Strings.apneaSignsTurnOn, action: actions.turnOn)
+        ApneaSignsIntro(usesAppleWatch: lock == nil ? $usesAppleWatch : nil, open: open)
+        if lock == nil {
+          SnoringPatternsButton(title: Strings.apneaSignsTurnOn, action: actions.turnOn)
+        }
       case .loading:
         SnoringPatternsLoading()
           .accessibilityLabel(Strings.a11yApneaSignsLoading)
@@ -27,14 +32,16 @@ struct ApneaSignsBreathing: View {
         ApneaSignsWaiting(report: report, open: open)
         clips
         ApneaSignsDoctor(onShare: nil)
-        turnOff
+        if lock == nil { turnOff }
       case let .loaded(report):
         ApneaSignsReportView(report: report, open: open)
         clips
         ApneaSignsDoctor(onShare: actions.share)
         ApneaSignsHow()
-        ApneaSignsKeepRecording()
-        turnOff
+        if lock == nil {
+          ApneaSignsKeepRecording()
+          turnOff
+        }
       case .failed:
         SnoringPatternsHeadline(title: Strings.apneaSignsFailedTitle, message: Strings.apneaSignsFailedMessage)
         SnoringPatternsButton(title: Strings.actionTryAgain, action: actions.retry)
@@ -62,6 +69,22 @@ struct ApneaSignsBreathing: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
+  }
+}
+
+/// Why Breathing is read-only now; with a report, that it stays.
+struct ApneaSignsLockNotice: View {
+  let lock: ApneaSignsLock
+  let hasReport: Bool
+
+  var body: some View {
+    switch lock {
+    case .updateRequired:
+      ApneaSignsPoint(
+        icon: "lock.fill", title: Strings.apneaSignsProTitle,
+        detail: hasReport ? Strings.apneaSignsProUpdateMessageReport : Strings.apneaSignsProUpdateMessage)
+        .modifier(ApneaSignsCardBackground())
+    }
   }
 }
 

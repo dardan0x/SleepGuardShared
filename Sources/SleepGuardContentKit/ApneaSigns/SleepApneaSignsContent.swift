@@ -19,6 +19,14 @@ public enum ApneaSignsState: Equatable, Sendable {
   case failed
 }
 
+/// Why the person can't use Breathing now, though it is offered: it became a
+/// paid feature they don't have. They keep reading their last report and
+/// its clips; nothing new is recorded.
+public enum ApneaSignsLock: Equatable, Sendable {
+  /// This version can't sell it: update the app to subscribe.
+  case updateRequired
+}
+
 /// What the sheet's buttons do. The app owns every effect.
 public struct ApneaSignsActions {
   let turnOn: () -> Void
@@ -64,6 +72,7 @@ enum ApneaSignsPage: Equatable {
 /// apnea?" is one tap away on every screen. `snoring` is `nil` when the app
 /// has Snoring Patterns off: then there is only Breathing, without a picker.
 /// `pauseClips` (with `playingClip`, the one playing) show under a report.
+/// `lock`: read-only, with a notice (`ApneaSignsLock`).
 public struct SleepApneaSignsContent: View {
   @Binding var segment: ApneaSignsSegment
   let breathing: ApneaSignsState
@@ -72,13 +81,14 @@ public struct SleepApneaSignsContent: View {
   let actions: ApneaSignsActions
   let pauseClips: [ApneaPauseClip]
   let playingClip: String?
+  let lock: ApneaSignsLock?
   @State private var page: ApneaSignsPage?
   @Environment(\.theme) private var theme
 
   public init(
     segment: Binding<ApneaSignsSegment>, breathing: ApneaSignsState, snoring: SnoringPatternsState?,
     usesAppleWatch: Binding<Bool>, actions: ApneaSignsActions, pauseClips: [ApneaPauseClip] = [],
-    playingClip: String? = nil)
+    playingClip: String? = nil, lock: ApneaSignsLock? = nil)
   {
     _segment = segment
     self.breathing = breathing
@@ -87,6 +97,7 @@ public struct SleepApneaSignsContent: View {
     self.actions = actions
     self.pauseClips = pauseClips
     self.playingClip = playingClip
+    self.lock = lock
   }
 
   public var body: some View {
@@ -96,7 +107,7 @@ public struct SleepApneaSignsContent: View {
       } else {
         ApneaSignsStack(
           segment: $segment, breathing: breathing, snoring: snoring, usesAppleWatch: $usesAppleWatch,
-          actions: actions, pauseClips: pauseClips, playingClip: playingClip,
+          actions: actions, pauseClips: pauseClips, playingClip: playingClip, lock: lock,
           open: { page in withAnimation { self.page = page } })
       }
     }
@@ -113,6 +124,7 @@ struct ApneaSignsStack: View {
   let actions: ApneaSignsActions
   var pauseClips: [ApneaPauseClip] = []
   var playingClip: String?
+  var lock: ApneaSignsLock?
   let open: (ApneaSignsPage) -> Void
   @Environment(\.theme) private var theme
 
@@ -139,7 +151,7 @@ struct ApneaSignsStack: View {
       } else {
         ApneaSignsBreathing(
           state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, pauseClips: pauseClips,
-          playingClip: playingClip, open: open)
+          playingClip: playingClip, lock: lock, open: open)
       }
     }
     .padding(20)
