@@ -5,8 +5,7 @@ import SleepStrings
 
 /// The report: the result first, then each sign with its source, a bar per
 /// night, snoring as context, and what couldn't be heard. Locked: the result
-/// stays readable (it may tell someone to see a doctor), the details are
-/// blurred.
+/// and the details are blurred; "What is sleep apnea?" stays.
 struct ApneaSignsReportView: View {
   let report: ApneaSignsReport
   var locked = false
@@ -22,6 +21,7 @@ struct ApneaSignsReportView: View {
         .tracking(1)
         .lockedBlur(locked)
       ApneaSignsResult(outcome: report.outcome)
+        .lockedBlur(locked)
       ApneaSignsExplainerLink(open: open)
       details.lockedBlur(locked)
     }
@@ -65,7 +65,7 @@ extension View {
   /// read out. The notice above says why.
   @ViewBuilder func lockedBlur(_ locked: Bool) -> some View {
     if locked {
-      blur(radius: 9).allowsHitTesting(false).accessibilityHidden(true)
+      blur(radius: 5).allowsHitTesting(false).accessibilityHidden(true)
     } else {
       self
     }
