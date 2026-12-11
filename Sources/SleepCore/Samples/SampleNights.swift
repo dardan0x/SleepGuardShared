@@ -50,7 +50,8 @@ public enum SampleNights {
       events: events.sorted { $0.start < $1.start },
       recordingGaps: gaps,
       sleepStages: index % 3 == 0 ? [] : stages(lasting: duration),
-      endReason: index == 5 ? .lowBattery : .stopped)
+      endReason: index == 5 ? .lowBattery : .stopped,
+      breathing: breathing(index: index))
   }
 
   /// One to four snoring events a few minutes apart: one episode.
@@ -78,6 +79,25 @@ public enum SampleNights {
       cursor += duration + Double.random(in: 30...200, using: &random)
     }
     return events
+  }
+
+  /// Pauses per hour heard, by night (`nil`: too quiet to hear). Most nights
+  /// reach 10, so the Sleep Apnea Signs report finds signs. Made up: none of
+  /// it is a medical case. Not drawn from the seed, so the rest stays the same.
+  private static let pausesPerHour: [Int?] = [14, 18, nil, 9, 22, 16, 12, 5, 19, 15, 11, 17, 8, 13]
+
+  /// Breathing heard from the first hour to the fifth (30 minutes on a quiet
+  /// night), with 25-second pauses spread evenly over it.
+  private static func breathing(index: Int) -> NightBreathing {
+    let rate = pausesPerHour[(index - 1) % pausesPerHour.count]
+    let heard = NightBreathing.Span(start: 3600, end: rate == nil ? 5400 : 18000)
+    let count = (rate ?? 0) * 4
+    let step = (heard.end - heard.start) / Double(max(count, 1))
+    let pauses = (0..<count).map { pause in
+      let start = heard.start + Double(pause) * step + 60
+      return NightBreathing.Span(start: start, end: start + 25)
+    }
+    return NightBreathing(version: BreathingPauseFinder.version, heard: [heard], pauses: pauses)
   }
 
   /// 90-minute cycles of light, deep, light, REM and a moment awake.
