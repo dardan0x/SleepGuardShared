@@ -4,9 +4,12 @@ import SleepGuardDesignKit
 import SleepStrings
 
 /// The report: the result first, then each sign with its source, a bar per
-/// night, snoring as context, and what couldn't be heard.
+/// night, snoring as context, and what couldn't be heard. Locked: the result
+/// stays readable (it may tell someone to see a doctor), the details are
+/// blurred.
 struct ApneaSignsReportView: View {
   let report: ApneaSignsReport
+  var locked = false
   let open: (ApneaSignsPage) -> Void
   @Environment(\.theme) private var theme
 
@@ -17,8 +20,17 @@ struct ApneaSignsReportView: View {
         .foregroundStyle(theme.palette.textTertiary)
         .textCase(.uppercase)
         .tracking(1)
+        .lockedBlur(locked)
       ApneaSignsResult(outcome: report.outcome)
       ApneaSignsExplainerLink(open: open)
+      details.lockedBlur(locked)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+    .padding(.top, 8)
+  }
+
+  private var details: some View {
+    VStack(alignment: .leading, spacing: 20) {
       if let pauses = ApneaSignsText.pauses(report) {
         ApneaSignsRow(row: pauses, footnote: Strings.apneaSignsSignPausesWhat)
       }
@@ -45,8 +57,18 @@ struct ApneaSignsReportView: View {
       .font(theme.typography.font(size: 13))
       .foregroundStyle(theme.palette.textSecondary)
     }
-    .fixedSize(horizontal: false, vertical: true)
-    .padding(.top, 8)
+  }
+}
+
+extension View {
+  /// Locked (a paid feature they don't have): blurred, untouchable, and not
+  /// read out. The notice above says why.
+  @ViewBuilder func lockedBlur(_ locked: Bool) -> some View {
+    if locked {
+      blur(radius: 9).allowsHitTesting(false).accessibilityHidden(true)
+    } else {
+      self
+    }
   }
 }
 
