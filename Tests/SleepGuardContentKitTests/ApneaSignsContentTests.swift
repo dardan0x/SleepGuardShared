@@ -52,6 +52,18 @@ struct ApneaSignsContentTests {
     #expect(try #require(UIImage(data: with)).size.height > #require(UIImage(data: without)).size.height)
   }
 
+  /// Locked (now a paid feature they don't have): the notice is added, and
+  /// the switches and Turn On/Off are gone, so the layout differs.
+  @Test(arguments: [
+    (ApneaSignsSheetGallery.Screen.lockedIntro, ApneaSignsSheetGallery.Screen.intro),
+    (.lockedReport, .signsFoundWithClips),
+  ])
+  func aLockedSheetDiffers(_ locked: ApneaSignsSheetGallery.Screen, _ open: ApneaSignsSheetGallery.Screen) throws {
+    let lockedImage = try render(ApneaSignsSheetGallery(screen: locked).environment(\.theme, .sleepGuard))
+    let openImage = try render(ApneaSignsSheetGallery(screen: open).environment(\.theme, .sleepGuard))
+    #expect(lockedImage != openImage)
+  }
+
   /// The doctor's PDF is one page for any report, and is written as a file.
   @Test(arguments: [ApneaSignsOutcome.signsFound, .notHeardWell])
   func theDoctorPDFIsOnePage(_ outcome: ApneaSignsOutcome) throws {

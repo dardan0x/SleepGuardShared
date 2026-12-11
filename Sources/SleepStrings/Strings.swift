@@ -133,6 +133,9 @@ public enum Strings {
   public static var apneaSignsPlacementInterrupter: String { String(localized: "apneaSigns.placement.interrupter", bundle: .module) }
   public static var apneaSignsPlacementMessage: String { String(localized: "apneaSigns.placement.message", bundle: .module) }
   public static var apneaSignsPlacementTitle: String { String(localized: "apneaSigns.placement.title", bundle: .module) }
+  public static var apneaSignsProTitle: String { String(localized: "apneaSigns.pro.title", bundle: .module) }
+  public static var apneaSignsProUpdateMessage: String { String(localized: "apneaSigns.pro.updateMessage", bundle: .module) }
+  public static var apneaSignsProUpdateMessageReport: String { String(localized: "apneaSigns.pro.updateMessageReport", bundle: .module) }
   public static var apneaSignsReportWindow: String { String(localized: "apneaSigns.report.window", bundle: .module) }
   public static var apneaSignsReportWindowDays: String { String(localized: "apneaSigns.report.windowDays", bundle: .module) }
   public static var apneaSignsResultNoneDetail: String { String(localized: "apneaSigns.result.none.detail", bundle: .module) }

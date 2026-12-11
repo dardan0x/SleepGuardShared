@@ -24,6 +24,10 @@ struct ApneaSignsSheetGallery: View {
     case snoring
     /// Snoring Patterns off in the app: Breathing only, no picker.
     case breathingOnly
+    /// Became Pro, never turned on: the intro with the notice, no Turn On.
+    case lockedIntro
+    /// Became Pro while in use: the last report and clips, read-only.
+    case lockedReport
   }
 
   let screen: Screen
@@ -104,6 +108,14 @@ struct ApneaSignsSheetGallery: View {
         ApneaSignsStack(
           segment: .constant(.snoring), breathing: .off, snoring: nil, usesAppleWatch: $usesAppleWatch,
           actions: .none, open: { _ in })
+      case .lockedIntro:
+        ApneaSignsStack(
+          segment: $segment, breathing: .off, snoring: .off, usesAppleWatch: $usesAppleWatch, actions: .none,
+          lock: .updateRequired, open: { _ in })
+      case .lockedReport:
+        ApneaSignsStack(
+          segment: $segment, breathing: .loaded(Self.found), snoring: .off, usesAppleWatch: $usesAppleWatch,
+          actions: .none, pauseClips: Self.clips, lock: .updateRequired, open: { _ in })
       }
     }
     .background(theme.palette.bgPrimary)
@@ -126,6 +138,10 @@ struct ApneaSignsSheetGallery: View {
 
 #Preview("Signs found, pause clips") {
   ScrollView { ApneaSignsSheetGallery(screen: .signsFoundWithClips) }
+}
+
+#Preview("Locked report") {
+  ScrollView { ApneaSignsSheetGallery(screen: .lockedReport) }
 }
 
 #Preview("No signs, alternate theme") {

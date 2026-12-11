@@ -7179,6 +7179,39 @@
         }
       }
     },
+    "apneaSigns.pro.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now part of Pro"
+          }
+        }
+      }
+    },
+    "apneaSigns.pro.updateMessageReport": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs is now a Pro feature, so the app no longer listens for pauses. Update the app to subscribe. Your last report stays here."
+          }
+        }
+      }
+    },
+    "apneaSigns.pro.updateMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs is now a Pro feature. Update the app to subscribe."
+          }
+        }
+      }
+    },
     "apneaSigns.clips.title": {
       "extractionState": "manual",
       "localizations": {
