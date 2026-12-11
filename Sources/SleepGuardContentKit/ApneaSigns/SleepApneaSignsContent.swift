@@ -29,11 +29,14 @@ public struct ApneaSignsActions {
   let snoringTurnOn: () -> Void
   let snoringTurnOff: () -> Void
   let snoringRetry: () -> Void
+  /// Plays a pause clip, or stops it when it is playing.
+  let playClip: (String) -> Void
 
   public init(
     turnOn: @escaping () -> Void, turnOff: @escaping () -> Void, retry: @escaping () -> Void,
     share: @escaping () -> Void, close: @escaping () -> Void, snoringTurnOn: @escaping () -> Void,
-    snoringTurnOff: @escaping () -> Void, snoringRetry: @escaping () -> Void)
+    snoringTurnOff: @escaping () -> Void, snoringRetry: @escaping () -> Void,
+    playClip: @escaping (String) -> Void = { _ in })
   {
     self.turnOn = turnOn
     self.turnOff = turnOff
@@ -43,6 +46,7 @@ public struct ApneaSignsActions {
     self.snoringTurnOn = snoringTurnOn
     self.snoringTurnOff = snoringTurnOff
     self.snoringRetry = snoringRetry
+    self.playClip = playClip
   }
 
   static var none: ApneaSignsActions { ApneaSignsActions(
@@ -59,24 +63,30 @@ enum ApneaSignsPage: Equatable {
 /// and Snoring (Snoring Patterns, unchanged; ADR 0012). "What is sleep
 /// apnea?" is one tap away on every screen. `snoring` is `nil` when the app
 /// has Snoring Patterns off: then there is only Breathing, without a picker.
+/// `pauseClips` (with `playingClip`, the one playing) show under a report.
 public struct SleepApneaSignsContent: View {
   @Binding var segment: ApneaSignsSegment
   let breathing: ApneaSignsState
   let snoring: SnoringPatternsState?
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
+  let pauseClips: [ApneaPauseClip]
+  let playingClip: String?
   @State private var page: ApneaSignsPage?
   @Environment(\.theme) private var theme
 
   public init(
     segment: Binding<ApneaSignsSegment>, breathing: ApneaSignsState, snoring: SnoringPatternsState?,
-    usesAppleWatch: Binding<Bool>, actions: ApneaSignsActions)
+    usesAppleWatch: Binding<Bool>, actions: ApneaSignsActions, pauseClips: [ApneaPauseClip] = [],
+    playingClip: String? = nil)
   {
     _segment = segment
     self.breathing = breathing
     self.snoring = snoring
     _usesAppleWatch = usesAppleWatch
     self.actions = actions
+    self.pauseClips = pauseClips
+    self.playingClip = playingClip
   }
 
   public var body: some View {
@@ -86,7 +96,8 @@ public struct SleepApneaSignsContent: View {
       } else {
         ApneaSignsStack(
           segment: $segment, breathing: breathing, snoring: snoring, usesAppleWatch: $usesAppleWatch,
-          actions: actions, open: { page in withAnimation { self.page = page } })
+          actions: actions, pauseClips: pauseClips, playingClip: playingClip,
+          open: { page in withAnimation { self.page = page } })
       }
     }
     .background(theme.palette.bgPrimary.ignoresSafeArea())
@@ -100,6 +111,8 @@ struct ApneaSignsStack: View {
   let snoring: SnoringPatternsState?
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
+  var pauseClips: [ApneaPauseClip] = []
+  var playingClip: String?
   let open: (ApneaSignsPage) -> Void
   @Environment(\.theme) private var theme
 
@@ -124,7 +137,9 @@ struct ApneaSignsStack: View {
           state: snoring, onTurnOn: actions.snoringTurnOn, onTurnOff: actions.snoringTurnOff,
           onRetry: actions.snoringRetry, onClose: actions.close, showsHeader: false)
       } else {
-        ApneaSignsBreathing(state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, open: open)
+        ApneaSignsBreathing(
+          state: breathing, usesAppleWatch: $usesAppleWatch, actions: actions, pauseClips: pauseClips,
+          playingClip: playingClip, open: open)
       }
     }
     .padding(20)

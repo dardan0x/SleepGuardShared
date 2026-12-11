@@ -5,6 +5,8 @@ import Foundation
 public enum Strings {
   public static var a11yApneaSignsChart: String { String(localized: "a11y.apneaSigns.chart", bundle: .module) }
   public static var a11yApneaSignsChartValueFormat: String { String(localized: "a11y.apneaSigns.chartValueFormat", bundle: .module) }
+  public static var a11yApneaSignsClipsPlay: String { String(localized: "a11y.apneaSigns.clips.play", bundle: .module) }
+  public static var a11yApneaSignsClipsStop: String { String(localized: "a11y.apneaSigns.clips.stop", bundle: .module) }
   public static var a11yApneaSignsLoading: String { String(localized: "a11y.apneaSigns.loading", bundle: .module) }
   public static var a11yApneaSignsPlacement: String { String(localized: "a11y.apneaSigns.placement", bundle: .module) }
   public static var a11yExportReport: String { String(localized: "a11y.exportReport", bundle: .module) }
@@ -59,6 +61,9 @@ public enum Strings {
   public static var apneaSignsCardSubtitle: String { String(localized: "apneaSigns.card.subtitle", bundle: .module) }
   public static var apneaSignsCardTitle: String { String(localized: "apneaSigns.card.title", bundle: .module) }
   public static var apneaSignsChartCaption: String { String(localized: "apneaSigns.chart.caption", bundle: .module) }
+  public static var apneaSignsClipsMessage: String { String(localized: "apneaSigns.clips.message", bundle: .module) }
+  public static var apneaSignsClipsQuiet: String { String(localized: "apneaSigns.clips.quiet", bundle: .module) }
+  public static var apneaSignsClipsTitle: String { String(localized: "apneaSigns.clips.title", bundle: .module) }
   public static var apneaSignsDisagreePhoneOnly: String { String(localized: "apneaSigns.disagree.phoneOnly", bundle: .module) }
   public static var apneaSignsDisagreeWatchOnly: String { String(localized: "apneaSigns.disagree.watchOnly", bundle: .module) }
   public static var apneaSignsDoctorFooter: String { String(localized: "apneaSigns.doctor.footer", bundle: .module) }

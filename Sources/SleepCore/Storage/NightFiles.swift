@@ -17,21 +17,30 @@ public enum RawRecording {
 }
 
 /// A night's files: its clips and, by name, its raw recording (which may not
-/// exist). What storage limits measure.
+/// exist), and its pause clips (Sleep Apnea Signs). What storage limits measure.
 public struct NightFiles: Equatable, Sendable {
   public let id: UUID
   public let start: Date
   public let clipFileNames: [String]
+  /// `NightBreathing.clips`: the night's, but not counted against the size
+  /// limit, so they never push out snoring audio (`PauseClips` caps them).
+  public let pauseClipFileNames: [String]
 
-  public init(id: UUID, start: Date, clipFileNames: [String]) {
+  public init(id: UUID, start: Date, clipFileNames: [String], pauseClipFileNames: [String] = []) {
     self.id = id
     self.start = start
     self.clipFileNames = clipFileNames
+    self.pauseClipFileNames = pauseClipFileNames
   }
 
-  /// Its clips and raw recording.
-  public var allFileNames: [String] {
+  /// Its clips and raw recording: what the size limit counts.
+  public var countedFileNames: [String] {
     clipFileNames + RawRecording.fileNames(for: id)
+  }
+
+  /// Every file of the night, pause clips included.
+  public var allFileNames: [String] {
+    countedFileNames + pauseClipFileNames
   }
 }
 
@@ -57,13 +66,14 @@ public struct StorageSweep: Equatable, Sendable {
   {
     let plan = StoragePlan.make(
       nights: nights.map { night in
-        StoragePlan.Night(id: night.id, start: night.start, bytes: night.allFileNames.reduce(0) { $0 + (sizes[$1] ?? 0) })
+        StoragePlan.Night(id: night.id, start: night.start, bytes: night.countedFileNames.reduce(0) { $0 + (sizes[$1] ?? 0) })
       },
       now: now, maxDays: maxDays, maxMB: maxMB)
     var referenced = Set(nights.flatMap(\.allFileNames))
     if let inProgress {
       referenced.formUnion(inProgress.events.compactMap(\.clipFileName))
       referenced.formUnion(RawRecording.fileNames(for: inProgress.id))
+      referenced.formUnion((inProgress.breathing?.clips ?? []).map(\.fileName))
     }
     return StorageSweep(plan: plan, leftovers: allFiles.filter { !referenced.contains($0) }.sorted())
   }
