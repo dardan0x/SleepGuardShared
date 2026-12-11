@@ -49,4 +49,19 @@ struct LocalizableCatalogTests {
       #expect(!banned.contains { text.contains($0) }, "\(key): \(text)")
     }
   }
+
+  /// Sleep Apnea Signs lists signs: no score, percentage, risk, likelihood,
+  /// AHI or "normal", and "no signs" can't rule it out (SleepGuard's ADR 0013).
+  @Test func apneaSignsListsSignsAndNeverScores() throws {
+    let entries = try Self.catalogEntries()
+    let texts = entries.filter { $0.key.lowercased().contains("apneasigns") }
+    #expect(texts.count > 100)
+    let banned = ["ahi", "risk", "probab", "likel", "chance", "percent", "normal", "healthy", "score", " ai "]
+    for (key, value) in texts {
+      let text = " \((value ?? "").lowercased()) "
+      #expect(!banned.contains { text.contains($0) }, "\(key): \(text)")
+      #expect(!text.replacingOccurrences(of: "%@", with: "").contains("%"), "\(key): \(text)")
+    }
+    #expect(entries["apneaSigns.result.none.detail"]??.contains("can't rule out") == true)
+  }
 }

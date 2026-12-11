@@ -3,6 +3,12 @@ import Foundation
 /// Auto-generated from Localizable.xcstrings — do not edit manually.
 /// Run: python3 scripts/generate-strings.py
 public enum Strings {
+  public static var a11yApneaSignsChart: String { String(localized: "a11y.apneaSigns.chart", bundle: .module) }
+  public static var a11yApneaSignsChartValueFormat: String { String(localized: "a11y.apneaSigns.chartValueFormat", bundle: .module) }
+  public static var a11yApneaSignsClipsPlay: String { String(localized: "a11y.apneaSigns.clips.play", bundle: .module) }
+  public static var a11yApneaSignsClipsStop: String { String(localized: "a11y.apneaSigns.clips.stop", bundle: .module) }
+  public static var a11yApneaSignsLoading: String { String(localized: "a11y.apneaSigns.loading", bundle: .module) }
+  public static var a11yApneaSignsPlacement: String { String(localized: "a11y.apneaSigns.placement", bundle: .module) }
   public static var a11yExportReport: String { String(localized: "a11y.exportReport", bundle: .module) }
   public static var a11yGeneratingReport: String { String(localized: "a11y.generatingReport", bundle: .module) }
   public static var a11yNextMonth: String { String(localized: "a11y.nextMonth", bundle: .module) }
@@ -41,6 +47,123 @@ public enum Strings {
   public static var actionStartRecording: String { String(localized: "action.startRecording", bundle: .module) }
   public static var actionStopAnyway: String { String(localized: "action.stopAnyway", bundle: .module) }
   public static var actionTryAgain: String { String(localized: "action.tryAgain", bundle: .module) }
+  public static var apneaSignsAppleCalmDetail: String { String(localized: "apneaSigns.apple.calm.detail", bundle: .module) }
+  public static var apneaSignsAppleCalmTitle: String { String(localized: "apneaSigns.apple.calm.title", bundle: .module) }
+  public static var apneaSignsAppleCredit: String { String(localized: "apneaSigns.apple.credit", bundle: .module) }
+  public static var apneaSignsAppleElevatedDetail: String { String(localized: "apneaSigns.apple.elevated.detail", bundle: .module) }
+  public static var apneaSignsAppleElevatedTitle: String { String(localized: "apneaSigns.apple.elevated.title", bundle: .module) }
+  public static var apneaSignsAppleFewDetail: String { String(localized: "apneaSigns.apple.few.detail", bundle: .module) }
+  public static var apneaSignsAppleFewTitle: String { String(localized: "apneaSigns.apple.few.title", bundle: .module) }
+  public static var apneaSignsAppleNoneDetail: String { String(localized: "apneaSigns.apple.none.detail", bundle: .module) }
+  public static var apneaSignsAppleNoneTitle: String { String(localized: "apneaSigns.apple.none.title", bundle: .module) }
+  public static var apneaSignsAppleNotified: String { String(localized: "apneaSigns.apple.notified", bundle: .module) }
+  public static var apneaSignsAppleSource: String { String(localized: "apneaSigns.apple.source", bundle: .module) }
+  public static var apneaSignsCardSubtitle: String { String(localized: "apneaSigns.card.subtitle", bundle: .module) }
+  public static var apneaSignsCardTitle: String { String(localized: "apneaSigns.card.title", bundle: .module) }
+  public static var apneaSignsChartCaption: String { String(localized: "apneaSigns.chart.caption", bundle: .module) }
+  public static var apneaSignsClipsMessage: String { String(localized: "apneaSigns.clips.message", bundle: .module) }
+  public static var apneaSignsClipsQuiet: String { String(localized: "apneaSigns.clips.quiet", bundle: .module) }
+  public static var apneaSignsClipsTitle: String { String(localized: "apneaSigns.clips.title", bundle: .module) }
+  public static var apneaSignsDisagreePhoneOnly: String { String(localized: "apneaSigns.disagree.phoneOnly", bundle: .module) }
+  public static var apneaSignsDisagreeWatchOnly: String { String(localized: "apneaSigns.disagree.watchOnly", bundle: .module) }
+  public static var apneaSignsDoctorFooter: String { String(localized: "apneaSigns.doctor.footer", bundle: .module) }
+  public static var apneaSignsDoctorLoud: String { String(localized: "apneaSigns.doctor.loud", bundle: .module) }
+  public static var apneaSignsDoctorMessage: String { String(localized: "apneaSigns.doctor.message", bundle: .module) }
+  public static var apneaSignsDoctorMornings: String { String(localized: "apneaSigns.doctor.mornings", bundle: .module) }
+  public static var apneaSignsDoctorPressure: String { String(localized: "apneaSigns.doctor.pressure", bundle: .module) }
+  public static var apneaSignsDoctorSeen: String { String(localized: "apneaSigns.doctor.seen", bundle: .module) }
+  public static var apneaSignsDoctorSleepy: String { String(localized: "apneaSigns.doctor.sleepy", bundle: .module) }
+  public static var apneaSignsDoctorTitle: String { String(localized: "apneaSigns.doctor.title", bundle: .module) }
+  public static var apneaSignsExplainerAppDetail: String { String(localized: "apneaSigns.explainer.app.detail", bundle: .module) }
+  public static var apneaSignsExplainerAppTitle: String { String(localized: "apneaSigns.explainer.app.title", bundle: .module) }
+  public static var apneaSignsExplainerCommonDetail: String { String(localized: "apneaSigns.explainer.common.detail", bundle: .module) }
+  public static var apneaSignsExplainerCommonTitle: String { String(localized: "apneaSigns.explainer.common.title", bundle: .module) }
+  public static var apneaSignsExplainerDiagnosedDetail: String { String(localized: "apneaSigns.explainer.diagnosed.detail", bundle: .module) }
+  public static var apneaSignsExplainerDiagnosedTitle: String { String(localized: "apneaSigns.explainer.diagnosed.title", bundle: .module) }
+  public static var apneaSignsExplainerDone: String { String(localized: "apneaSigns.explainer.done", bundle: .module) }
+  public static var apneaSignsExplainerHappensDetail: String { String(localized: "apneaSigns.explainer.happens.detail", bundle: .module) }
+  public static var apneaSignsExplainerHappensTitle: String { String(localized: "apneaSigns.explainer.happens.title", bundle: .module) }
+  public static var apneaSignsExplainerIntroRow: String { String(localized: "apneaSigns.explainer.introRow", bundle: .module) }
+  public static var apneaSignsExplainerMattersDetail: String { String(localized: "apneaSigns.explainer.matters.detail", bundle: .module) }
+  public static var apneaSignsExplainerMattersTitle: String { String(localized: "apneaSigns.explainer.matters.title", bundle: .module) }
+  public static var apneaSignsExplainerSignsDetail: String { String(localized: "apneaSigns.explainer.signs.detail", bundle: .module) }
+  public static var apneaSignsExplainerSignsTitle: String { String(localized: "apneaSigns.explainer.signs.title", bundle: .module) }
+  public static var apneaSignsExplainerTitle: String { String(localized: "apneaSigns.explainer.title", bundle: .module) }
+  public static var apneaSignsExplainerTreatableDetail: String { String(localized: "apneaSigns.explainer.treatable.detail", bundle: .module) }
+  public static var apneaSignsExplainerTreatableTitle: String { String(localized: "apneaSigns.explainer.treatable.title", bundle: .module) }
+  public static var apneaSignsExplainerWhatDetail: String { String(localized: "apneaSigns.explainer.what.detail", bundle: .module) }
+  public static var apneaSignsExplainerWhatTitle: String { String(localized: "apneaSigns.explainer.what.title", bundle: .module) }
+  public static var apneaSignsFailedMessage: String { String(localized: "apneaSigns.failed.message", bundle: .module) }
+  public static var apneaSignsFailedTitle: String { String(localized: "apneaSigns.failed.title", bundle: .module) }
+  public static var apneaSignsHowChecked: String { String(localized: "apneaSigns.how.checked", bundle: .module) }
+  public static var apneaSignsHowHeard: String { String(localized: "apneaSigns.how.heard", bundle: .module) }
+  public static var apneaSignsHowListening: String { String(localized: "apneaSigns.how.listening", bundle: .module) }
+  public static var apneaSignsHowReport: String { String(localized: "apneaSigns.how.report", bundle: .module) }
+  public static var apneaSignsHowTitle: String { String(localized: "apneaSigns.how.title", bundle: .module) }
+  public static var apneaSignsIntroDiagnosisDetail: String { String(localized: "apneaSigns.intro.diagnosis.detail", bundle: .module) }
+  public static var apneaSignsIntroDiagnosisTitle: String { String(localized: "apneaSigns.intro.diagnosis.title", bundle: .module) }
+  public static var apneaSignsIntroHeadline: String { String(localized: "apneaSigns.intro.headline", bundle: .module) }
+  public static var apneaSignsIntroListensDetail: String { String(localized: "apneaSigns.intro.listens.detail", bundle: .module) }
+  public static var apneaSignsIntroListensTitle: String { String(localized: "apneaSigns.intro.listens.title", bundle: .module) }
+  public static var apneaSignsIntroMessage: String { String(localized: "apneaSigns.intro.message", bundle: .module) }
+  public static var apneaSignsIntroNightsDetail: String { String(localized: "apneaSigns.intro.nights.detail", bundle: .module) }
+  public static var apneaSignsIntroNightsTitle: String { String(localized: "apneaSigns.intro.nights.title", bundle: .module) }
+  public static var apneaSignsIntroPrivateDetail: String { String(localized: "apneaSigns.intro.private.detail", bundle: .module) }
+  public static var apneaSignsIntroPrivateTitle: String { String(localized: "apneaSigns.intro.private.title", bundle: .module) }
+  public static var apneaSignsIntroWatchDetail: String { String(localized: "apneaSigns.intro.watch.detail", bundle: .module) }
+  public static var apneaSignsIntroWatchTitle: String { String(localized: "apneaSigns.intro.watch.title", bundle: .module) }
+  public static var apneaSignsIntroWhoDetail: String { String(localized: "apneaSigns.intro.who.detail", bundle: .module) }
+  public static var apneaSignsIntroWhoTitle: String { String(localized: "apneaSigns.intro.who.title", bundle: .module) }
+  public static var apneaSignsKeepMessage: String { String(localized: "apneaSigns.keep.message", bundle: .module) }
+  public static var apneaSignsKeepTitle: String { String(localized: "apneaSigns.keep.title", bundle: .module) }
+  public static var apneaSignsLimitInterruptedMany: String { String(localized: "apneaSigns.limit.interruptedMany", bundle: .module) }
+  public static var apneaSignsLimitInterruptedOne: String { String(localized: "apneaSigns.limit.interruptedOne", bundle: .module) }
+  public static var apneaSignsLimitMelodyMany: String { String(localized: "apneaSigns.limit.melodyMany", bundle: .module) }
+  public static var apneaSignsLimitMelodyOne: String { String(localized: "apneaSigns.limit.melodyOne", bundle: .module) }
+  public static var apneaSignsLimitMisses: String { String(localized: "apneaSigns.limit.misses", bundle: .module) }
+  public static var apneaSignsLimitQuietMany: String { String(localized: "apneaSigns.limit.quietMany", bundle: .module) }
+  public static var apneaSignsLimitQuietOne: String { String(localized: "apneaSigns.limit.quietOne", bundle: .module) }
+  public static var apneaSignsPdfFooter: String { String(localized: "apneaSigns.pdf.footer", bundle: .module) }
+  public static var apneaSignsPdfNights: String { String(localized: "apneaSigns.pdf.nights", bundle: .module) }
+  public static var apneaSignsPdfNotes: String { String(localized: "apneaSigns.pdf.notes", bundle: .module) }
+  public static var apneaSignsPdfTitle: String { String(localized: "apneaSigns.pdf.title", bundle: .module) }
+  public static var apneaSignsPlacementClose: String { String(localized: "apneaSigns.placement.close", bundle: .module) }
+  public static var apneaSignsPlacementDistance: String { String(localized: "apneaSigns.placement.distance", bundle: .module) }
+  public static var apneaSignsPlacementFar: String { String(localized: "apneaSigns.placement.far", bundle: .module) }
+  public static var apneaSignsPlacementInterrupter: String { String(localized: "apneaSigns.placement.interrupter", bundle: .module) }
+  public static var apneaSignsPlacementMessage: String { String(localized: "apneaSigns.placement.message", bundle: .module) }
+  public static var apneaSignsPlacementTitle: String { String(localized: "apneaSigns.placement.title", bundle: .module) }
+  public static var apneaSignsReportWindow: String { String(localized: "apneaSigns.report.window", bundle: .module) }
+  public static var apneaSignsReportWindowDays: String { String(localized: "apneaSigns.report.windowDays", bundle: .module) }
+  public static var apneaSignsResultNoneDetail: String { String(localized: "apneaSigns.result.none.detail", bundle: .module) }
+  public static var apneaSignsResultNoneTitle: String { String(localized: "apneaSigns.result.none.title", bundle: .module) }
+  public static var apneaSignsResultNotEnoughDetail: String { String(localized: "apneaSigns.result.notEnough.detail", bundle: .module) }
+  public static var apneaSignsResultNotEnoughTitle: String { String(localized: "apneaSigns.result.notEnough.title", bundle: .module) }
+  public static var apneaSignsResultQuietDetail: String { String(localized: "apneaSigns.result.quiet.detail", bundle: .module) }
+  public static var apneaSignsResultQuietTitle: String { String(localized: "apneaSigns.result.quiet.title", bundle: .module) }
+  public static var apneaSignsResultSignsDetail: String { String(localized: "apneaSigns.result.signs.detail", bundle: .module) }
+  public static var apneaSignsResultSignsTitle: String { String(localized: "apneaSigns.result.signs.title", bundle: .module) }
+  public static var apneaSignsSegmentBreathing: String { String(localized: "apneaSigns.segment.breathing", bundle: .module) }
+  public static var apneaSignsSegmentSnoring: String { String(localized: "apneaSigns.segment.snoring", bundle: .module) }
+  public static var apneaSignsSettingsDescription: String { String(localized: "apneaSigns.settings.description", bundle: .module) }
+  public static var apneaSignsShare: String { String(localized: "apneaSigns.share", bundle: .module) }
+  public static var apneaSignsSignPausesDetail: String { String(localized: "apneaSigns.sign.pauses.detail", bundle: .module) }
+  public static var apneaSignsSignPausesNone: String { String(localized: "apneaSigns.sign.pauses.none", bundle: .module) }
+  public static var apneaSignsSignPausesSource: String { String(localized: "apneaSigns.sign.pauses.source", bundle: .module) }
+  public static var apneaSignsSignPausesTitle: String { String(localized: "apneaSigns.sign.pauses.title", bundle: .module) }
+  public static var apneaSignsSignPausesWhat: String { String(localized: "apneaSigns.sign.pauses.what", bundle: .module) }
+  public static var apneaSignsSnoringContext: String { String(localized: "apneaSigns.snoring.context", bundle: .module) }
+  public static var apneaSignsTitle: String { String(localized: "apneaSigns.title", bundle: .module) }
+  public static var apneaSignsTurnOff: String { String(localized: "apneaSigns.turnOff", bundle: .module) }
+  public static var apneaSignsTurnOffDetail: String { String(localized: "apneaSigns.turnOff.detail", bundle: .module) }
+  public static var apneaSignsTurnOn: String { String(localized: "apneaSigns.turnOn", bundle: .module) }
+  public static var apneaSignsWaitingHeadline: String { String(localized: "apneaSigns.waiting.headline", bundle: .module) }
+  public static var apneaSignsWaitingMessageMany: String { String(localized: "apneaSigns.waiting.messageMany", bundle: .module) }
+  public static var apneaSignsWaitingMessageOne: String { String(localized: "apneaSigns.waiting.messageOne", bundle: .module) }
+  public static var apneaSignsWaitingQuiet: String { String(localized: "apneaSigns.waiting.quiet", bundle: .module) }
+  public static var apneaSignsWaitingQuietButton: String { String(localized: "apneaSigns.waiting.quiet.button", bundle: .module) }
+  public static var apneaSignsWaitingWhyDetail: String { String(localized: "apneaSigns.waiting.why.detail", bundle: .module) }
+  public static var apneaSignsWaitingWhyTitle: String { String(localized: "apneaSigns.waiting.why.title", bundle: .module) }
   public static var avgScoreCalendarStatCardLabel: String { String(localized: "avg.score.calendar.stat.card.label", bundle: .module) }
   public static var briefingGreetingAfternoon: String { String(localized: "briefing.greeting.afternoon", bundle: .module) }
   public static var briefingGreetingAfternoonNoName: String { String(localized: "briefing.greeting.afternoon.noName", bundle: .module) }

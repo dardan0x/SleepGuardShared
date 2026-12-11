@@ -29,6 +29,12 @@ public struct SleepPreferences: Equatable, Sendable {
   public var melodyID = Melody.defaultID
   /// Measure the snores in saved clips for the Snoring Patterns report.
   public var snoringPatternsEnabled = false
+  /// Listen for pauses in breathing while recording (Sleep Apnea Signs).
+  public var apneaSignsEnabled = false
+  /// The Sleep Apnea Signs sheet was last on Snoring (else Breathing).
+  public var apneaSignsShowsSnoring = false
+  /// Read Apple Watch breathing data and sleep stages for the report.
+  public var apneaSignsUsesAppleWatch = false
 
   public init() {}
 

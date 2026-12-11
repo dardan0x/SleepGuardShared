@@ -37,6 +37,9 @@ public struct Palette: Sendable, Equatable {
   /// Also the recording red (start/stop buttons, live indicator).
   public var destructive: Color
   public var border: Color
+  /// A deep colour that makes one card stand out from the others (the Sleep
+  /// Apnea Signs card). Each theme picks its own; not for status or results.
+  public var highlight: Color
   // Score
   public var scoreGreen: Color
   public var scoreAmber: Color
@@ -67,7 +70,7 @@ public struct Palette: Sendable, Equatable {
 
   public init(
     bgPrimary: Color, bgSecondary: Color, bgCard: Color, bgElevated: Color,
-    accent: Color, destructive: Color, border: Color,
+    accent: Color, destructive: Color, border: Color, highlight: Color,
     scoreGreen: Color, scoreAmber: Color, scoreRed: Color,
     snoreQuiet: Color, snoreLight: Color, snoreLoud: Color, snoreEpic: Color,
     sleepTalking: Color, noise: Color,
@@ -81,6 +84,7 @@ public struct Palette: Sendable, Equatable {
     self.accent = accent
     self.destructive = destructive
     self.border = border
+    self.highlight = highlight
     self.scoreGreen = scoreGreen
     self.scoreAmber = scoreAmber
     self.scoreRed = scoreRed

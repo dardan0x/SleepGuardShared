@@ -49,23 +49,14 @@ struct SnoringPatternsStack: View {
   let onTurnOff: () -> Void
   let onRetry: () -> Void
   let onClose: () -> Void
+  /// False inside the Sleep Apnea Signs sheet, which has its own header.
+  var showsHeader = true
   @Environment(\.theme) private var theme
 
   var body: some View {
     VStack(alignment: .leading, spacing: 24) {
-      HStack {
-        Text(Strings.snoringPatternsTitle)
-          .font(theme.typography.font(size: 17, weight: .semibold))
-          .foregroundStyle(theme.palette.textPrimary)
-          .accessibilityAddTraits(.isHeader)
-        Spacer()
-        Button(action: onClose) {
-          Label(Strings.actionClose, systemImage: "xmark.circle.fill")
-            .labelStyle(.iconOnly)
-            .font(.system(size: 22))
-            .foregroundStyle(theme.palette.textTertiary)
-        }
-        .buttonStyle(.plain)
+      if showsHeader {
+        header
       }
       switch state {
       case .off:
@@ -93,8 +84,25 @@ struct SnoringPatternsStack: View {
         SnoringPatternsButton(title: Strings.actionTryAgain, action: onRetry)
       }
     }
-    .padding(20)
+    .padding(showsHeader ? 20 : 0)
     .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private var header: some View {
+    HStack {
+      Text(Strings.snoringPatternsTitle)
+        .font(theme.typography.font(size: 17, weight: .semibold))
+        .foregroundStyle(theme.palette.textPrimary)
+        .accessibilityAddTraits(.isHeader)
+      Spacer()
+      Button(action: onClose) {
+        Label(Strings.actionClose, systemImage: "xmark.circle.fill")
+          .labelStyle(.iconOnly)
+          .font(.system(size: 22))
+          .foregroundStyle(theme.palette.textTertiary)
+      }
+      .buttonStyle(.plain)
+    }
   }
 }
 

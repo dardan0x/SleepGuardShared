@@ -33,6 +33,7 @@ public final class CaptureEngine {
   /// The engine kept running during the start delay (no listening).
   private var warmEngine: AVAudioEngine?
   private var rawAudioFileName: String?
+  private var measuresBreathing = false
   private var observers: [NSObjectProtocol] = []
   /// Paused for the Snore Interrupter's melody: nothing restarts the engine
   /// until `resume`.
@@ -90,11 +91,13 @@ public final class CaptureEngine {
   /// then `resumed` when listening comes back on its own. With
   /// `rawAudioFileName`, every buffer is also written to that file in the
   /// clips folder (`RawRecording`), and the spectral score is computed.
-  public func start(rawAudioFileName: String? = nil) throws -> AsyncStream<CaptureEvent> {
+  /// With `measuresBreathing`, samples carry `breathingDB`.
+  public func start(rawAudioFileName: String? = nil, measuresBreathing: Bool = false) throws -> AsyncStream<CaptureEvent> {
     stop()
     stopWarmEngine()
     discardClip() // left open by the last night
     self.rawAudioFileName = rawAudioFileName
+    self.measuresBreathing = measuresBreathing
     try activateSession()
     let (stream, continuation) = AsyncStream.makeStream(of: CaptureEvent.self)
     self.continuation = continuation
@@ -140,6 +143,34 @@ public final class CaptureEngine {
     }
     try? FileManager.default.removeItem(at: raw)
     return compressed.lastPathComponent
+  }
+
+  /// Saves the microphone from `start` to `end` as `pause-<id>.m4a` in the
+  /// clips folder (`PauseClips`), from the audio kept while breathing is
+  /// measured. Its file name, or `nil` when that audio isn't held (breathing
+  /// not measured, or a pause, call or route change since `start`). The
+  /// snoring clip is not touched.
+  public func savePauseClip(from start: Date, to end: Date, id: UUID) async -> String? {
+    guard let audio = processor.pauseAudio(from: start, to: end) else { return nil }
+    let name = PauseClips.fileName(id: id, extension: "caf")
+    do {
+      try Self.write(audio.samples, sampleRate: audio.sampleRate, to: clipsDirectory.appendingPathComponent(name))
+    } catch {
+      Log.audio.error("Pause clip not saved: \(error.localizedDescription, privacy: .public)")
+      return nil
+    }
+    return await compressClip(named: name)
+  }
+
+  /// Mono float samples to a new file at `url`.
+  nonisolated static func write(_ samples: [Float], sampleRate: Double, to url: URL) throws {
+    guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1),
+          let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
+          let channel = buffer.floatChannelData?[0]
+    else { throw AudioCaptureError.invalidFormat }
+    buffer.frameLength = AVAudioFrameCount(samples.count)
+    for (index, sample) in samples.enumerated() { channel[index] = sample }
+    try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
   }
 
   /// Closes the open clip and deletes it.
@@ -200,7 +231,7 @@ public final class CaptureEngine {
     let format = input.outputFormat(forBus: 0)
     guard format.channelCount > 0, format.sampleRate > 0 else { throw AudioCaptureError.invalidFormat }
 
-    processor.begin(format: format, computesSpectrum: rawAudioFileName != nil)
+    processor.begin(format: format, computesSpectrum: rawAudioFileName != nil, measuresBreathing: measuresBreathing)
     let processor = processor
     let continuation = continuation
     input.installTap(onBus: 0, bufferSize: AVAudioFrameCount(CaptureProcessor.transformSize), format: format) { @Sendable buffer, _ in

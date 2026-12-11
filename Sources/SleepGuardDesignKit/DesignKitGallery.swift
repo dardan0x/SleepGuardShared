@@ -36,6 +36,7 @@ public extension Theme {
     theme.palette.bgElevated = Color(hex: "#3A2C66")
     theme.palette.accent = Color(hex: "#9B7BFF")
     theme.palette.destructive = Color(hex: "#FFB547")
+    theme.palette.highlight = Color(hex: "#5B4BFF")
     theme.typography = Typography(design: .rounded)
     theme.radii = Radii(card: 24, small: 16)
     return theme

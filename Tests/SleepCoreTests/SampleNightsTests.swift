@@ -32,6 +32,15 @@ struct SampleNightsTests {
     #expect(nights.contains { $0.events.contains { $0.category == .sleepTalking } })
   }
 
+  /// The Sleep Apnea Signs report on the sample nights finds signs, so its
+  /// screens can be shown; one night is too quiet to hear.
+  @Test func theApneaReportFindsSigns() {
+    let nights = SampleNights.make(before: today)
+    let report = ApneaSigns.make(from: nights, apple: .none, now: today)
+    #expect(report.outcome == .signsFound)
+    #expect(nights.allSatisfy { $0.breathing?.version == BreathingPauseFinder.version })
+  }
+
   @Test func clipsAreTheSnoringEventsCappedInLength() {
     let nights = SampleNights.make(before: today)
     let clips = SampleNights.clips(of: nights)

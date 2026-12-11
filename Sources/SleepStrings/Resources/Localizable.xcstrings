@@ -5287,6 +5287,1304 @@
         }
       }
     },
+    "apneaSigns.segment.breathing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing"
+          }
+        }
+      }
+    },
+    "apneaSigns.segment.snoring": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is sleep apnea?"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.introRow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New to sleep apnea? Read what it is (1 min)"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.what.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it is"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.what.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you sleep, your breathing stops or becomes very shallow, again and again, for 10 seconds or longer. Most often the throat relaxes and closes the airway."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.happens.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What happens"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.happens.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your body notices it isn't getting air and wakes you just enough to breathe again, often with a snort or a gasp. It can happen dozens of times an hour, and you usually don't remember it."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.common.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How common it is"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.common.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's common, especially as people get older, and most people who have it don't know."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.signs.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signs people notice"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.signs.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loud snoring most nights, someone sees you stop breathing, waking up gasping or choking, feeling tired even after a full night, morning headaches, a dry mouth on waking, getting up often at night to use the toilet."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.matters.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why it matters"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.matters.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left untreated, it's linked to high blood pressure, heart problems and accidents from daytime sleepiness."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.diagnosed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it's diagnosed"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.diagnosed.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only with a sleep test, ordered by a doctor: in a sleep lab, or at home with a small device. It measures airflow, breathing effort and blood oxygen, and counts the pauses per hour. That count decides whether you have sleep apnea and how severe it is."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.treatable.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's treatable"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.treatable.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common treatments are a CPAP machine (a mask that keeps the airway open), a mouth guard made by a dentist, changing sleeping position and losing weight. Treatment usually helps quickly."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.app.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What SleepGuard can and can't do"
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.app.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It listens to the sound of your breathing for pauses. It can't measure airflow or oxygen, so it can't diagnose sleep apnea, and it can't rule it out. If you have the signs above, talk to a doctor whatever SleepGuard finds."
+          }
+        }
+      }
+    },
+    "apneaSigns.explainer.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.headline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen for pauses in your breathing"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some people stop breathing for a few seconds many times a night without knowing it. This is called sleep apnea. SleepGuard can listen for pauses like these while it records, and tell you whether it found them often."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.listens.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it listens for"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.listens.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing, then quiet for 10 seconds or more, then breathing starting again, often with a snort or gasp."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.nights.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs several nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.nights.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One night can be unusual. You'll see a report after %@ nights."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.private.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays on your phone"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.private.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short clips are kept only from nights with many pauses. Nothing is uploaded."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.diagnosis.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a diagnosis"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.diagnosis.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can't tell whether you have sleep apnea. Only a sleep test can."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.who.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who it's for"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.who.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adults who haven't been diagnosed. If you already have sleep apnea or use a CPAP, follow your doctor's advice instead."
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.watch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Apple Watch data"
+          }
+        }
+      }
+    },
+    "apneaSigns.intro.watch.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple's Breathing Disturbances and your sleep stages, if your Watch records them."
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your phone within 1 metre of your head"
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet breathing fades quickly with distance. On the nightstand, within arm's reach, with the bottom of the phone (the microphone) towards you, it hears you best. Keep it plugged in, and don't cover it with a pillow or blanket."
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.interrupter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off the Snore Interrupter: its sound pauses listening."
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Within 1 m: your breathing reaches the phone."
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.far": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too far: quiet breaths don't reach it."
+          }
+        }
+      }
+    },
+    "apneaSigns.placement.distance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 m"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.placement": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your phone within 1 metre of your head. Farther away, quiet breathing doesn't reach it."
+          }
+        }
+      }
+    },
+    "apneaSigns.turnOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On"
+          }
+        }
+      }
+    },
+    "apneaSigns.turnOff": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Off Sleep Apnea Signs"
+          }
+        }
+      }
+    },
+    "apneaSigns.turnOff.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nights recorded so far keep their results."
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.headline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@ nights recorded"
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.messageOne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record 1 more night to see your report."
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.messageMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record %@ more nights to see your report."
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.why.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why several nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.why.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing changes from night to night: with sleeping position, alcohol, a cold or tiredness. Several nights show what's usual for you, not what happened once."
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last night your breathing was hard to hear. Try the phone a little closer to your head, within 1 metre."
+          }
+        }
+      }
+    },
+    "apneaSigns.waiting.quiet.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show me how"
+          }
+        }
+      }
+    },
+    "apneaSigns.report.window": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %@ days · %@ nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.result.signs.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We found signs worth discussing with a doctor"
+          }
+        }
+      }
+    },
+    "apneaSigns.result.signs.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below is what we found and how."
+          }
+        }
+      }
+    },
+    "apneaSigns.result.none.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We didn't find signs in these nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.result.none.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't rule out sleep apnea. Many people with it are never heard pausing."
+          }
+        }
+      }
+    },
+    "apneaSigns.result.quiet.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your breathing was too quiet to hear on most nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.result.quiet.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That isn't a result. Try the phone closer to your head, or use Apple Watch data."
+          }
+        }
+      }
+    },
+    "apneaSigns.result.notEnough.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough nights yet"
+          }
+        }
+      }
+    },
+    "apneaSigns.result.notEnough.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That isn't a result. Keep recording with the check on."
+          }
+        }
+      }
+    },
+    "apneaSigns.sign.pauses.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your recordings"
+          }
+        }
+      }
+    },
+    "apneaSigns.sign.pauses.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing paused about %@ times an hour"
+          }
+        }
+      }
+    },
+    "apneaSigns.sign.pauses.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@ of %@ nights, measured while your breathing could be heard. We show this sign when pauses happen %@ or more times an hour on at least half of your nights."
+          }
+        }
+      }
+    },
+    "apneaSigns.sign.pauses.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's fewer than we look for: %@ or more times an hour on at least half of your nights."
+          }
+        }
+      }
+    },
+    "apneaSigns.sign.pauses.what": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pause is counted when your breathing was clearly heard, then went quiet for 10 seconds to a minute, then came back clearly louder. Quiet alone never counts, because it might only mean the phone couldn't hear you. A break in recording, like a call, never counts."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Apple Watch"
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.elevated.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing Disturbances elevated"
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.elevated.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@ of the %@ nights your Watch measured. We show this sign when at least half of %@ or more nights are elevated."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.calm.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing Disturbances not elevated on most nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.calm.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevated on %@ of the %@ nights your Watch measured."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.few.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nights measured by your Watch"
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.few.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We need %@ nights or more to use them."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.notified": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch sent a sleep apnea notification on %@."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.credit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is Apple's measurement, shown as Apple reports it."
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.none.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Apple Watch data found"
+          }
+        }
+      }
+    },
+    "apneaSigns.apple.none.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing Disturbances need iOS 18 and a supported Apple Watch worn to sleep."
+          }
+        }
+      }
+    },
+    "apneaSigns.disagree.phoneOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch didn't show this. It can miss milder cases, so the pauses are still worth mentioning to a doctor."
+          }
+        }
+      }
+    },
+    "apneaSigns.disagree.watchOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recordings couldn't confirm this, because your breathing was hard to hear."
+          }
+        }
+      }
+    },
+    "apneaSigns.snoring.context": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring on %@ of %@ nights. Snoring alone doesn't mean sleep apnea, and many people who snore don't have it."
+          }
+        }
+      }
+    },
+    "apneaSigns.chart.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each bar is a night: how often breathing paused while it could be heard. Grey: too quiet to hear."
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.chart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauses per night"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.chartValueFormat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nights, %@ heard well, %@ with many pauses"
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.quietOne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 night was too quiet to hear."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.quietMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nights were too quiet to hear."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.melodyOne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Snore Interrupter paused listening on 1 night."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.melodyMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Snore Interrupter paused listening on %@ nights."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.interruptedOne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording stopped for a while on 1 night, for example for a call."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.interruptedMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording stopped for a while on %@ nights, for example for a call."
+          }
+        }
+      }
+    },
+    "apneaSigns.limit.misses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It misses shallow breathing that doesn't stop, quiet breathers it can't hear, and anything another sleeper causes or hides. Turning over can look like a pause."
+          }
+        }
+      }
+    },
+    "apneaSigns.how.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it works"
+          }
+        }
+      }
+    },
+    "apneaSigns.how.listening": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you sleep, the app follows the loudness of breathing sounds, between 1,000 and 4,000 Hz, and compares them with your room's own background noise."
+          }
+        }
+      }
+    },
+    "apneaSigns.how.heard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing counts as heard while at least 3 breaths stand out from the room in a steady rhythm."
+          }
+        }
+      }
+    },
+    "apneaSigns.how.report": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauses are counted per hour of heard breathing, never per hour in bed. Awake time is left out when your Apple Watch records sleep stages."
+          }
+        }
+      }
+    },
+    "apneaSigns.how.checked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We tested it on recordings from sleep labs and from a phone on a bedside table, where doctors had marked every breathing event. In people with severe sleep apnea, most pauses it found were real. In others it found pauses that weren't. That's one reason it needs several nights, and why it can't diagnose."
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When to see a doctor"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See a doctor, whatever this report says, if:"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.seen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "someone has seen you stop breathing, choke or gasp in your sleep"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.loud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you snore loudly most nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.sleepy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you often feel sleepy during the day, or nod off while driving"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.mornings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you wake with headaches or a dry mouth"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.pressure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you have high blood pressure that's hard to control"
+          }
+        }
+      }
+    },
+    "apneaSigns.doctor.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a sleep test, at a sleep center or at home, can diagnose sleep apnea. This report can help you start that conversation."
+          }
+        }
+      }
+    },
+    "apneaSigns.share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share with a doctor"
+          }
+        }
+      }
+    },
+    "apneaSigns.keep.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The more nights, the clearer the picture"
+          }
+        }
+      }
+    },
+    "apneaSigns.keep.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The report always uses your last %@ days. Keep recording to see whether pauses stay, come and go, or change, for example after you change sleeping position."
+          }
+        }
+      }
+    },
+    "apneaSigns.failed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load your nights"
+          }
+        }
+      }
+    },
+    "apneaSigns.failed.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recordings are safe. Try again in a moment."
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading Sleep Apnea Signs"
+          }
+        }
+      }
+    },
+    "apneaSigns.report.windowDays": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %@ days"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Sleep Apnea Signs"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each night"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it couldn't hear"
+          }
+        }
+      }
+    },
+    "apneaSigns.pdf.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by %@ from sounds recorded by a phone. Not a diagnosis. Pauses are counted per hour of breathing heard, not the way a sleep test counts them."
+          }
+        }
+      }
+    },
+    "apneaSigns.card.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let your phone listen for pauses in your breathing."
+          }
+        }
+      }
+    },
+    "apneaSigns.card.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs?"
+          }
+        }
+      }
+    },
+    "apneaSigns.settings.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen for pauses in your breathing while recording."
+          }
+        }
+      }
+    },
+    "apneaSigns.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Apnea Signs"
+          }
+        }
+      }
+    },
     "snoringPatterns.title": {
       "extractionState": "manual",
       "localizations": {
@@ -5877,6 +7175,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading your report"
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to pauses"
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few recordings from nights with many pauses: breathing, the quiet, then breathing again. They stay on this phone and are deleted when no longer needed."
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet for %@"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.clips.play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.clips.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
           }
         }
       }

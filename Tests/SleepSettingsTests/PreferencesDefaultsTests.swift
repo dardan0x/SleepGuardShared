@@ -37,6 +37,9 @@ struct PreferencesDefaultsTests {
     preferences.interrupterMode = .always
     preferences.melodyID = 3
     preferences.snoringPatternsEnabled = true
+    preferences.apneaSignsEnabled = true
+    preferences.apneaSignsShowsSnoring = true
+    preferences.apneaSignsUsesAppleWatch = true
 
     store.save(preferences)
 
