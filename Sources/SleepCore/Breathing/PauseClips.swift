@@ -23,13 +23,6 @@ public enum PauseClips {
     "\(filePrefix)\(id.uuidString).\(ext)"
   }
 
-  /// Pause clips in the folder that no night (nor the night in progress)
-  /// refers to: left by a night that ended badly.
-  public static func unreferenced(in fileNames: [String], nights: [Night]) -> [String] {
-    let referenced = Set(nights.flatMap { $0.breathing?.clips ?? [] }.map(\.fileName))
-    return fileNames.filter { $0.hasPrefix(filePrefix) && !referenced.contains($0) }
-  }
-
   /// The stretch of the night a pause's clip covers.
   public static func span(of pause: NightBreathing.Span) -> NightBreathing.Span {
     NightBreathing.Span(start: max(0, pause.start - before), end: pause.end + after)

@@ -72,10 +72,7 @@ struct PauseClipsTests {
     #expect(PauseClips.expired(in: nights, outcome: nil, now: now) == ["pause-5.m4a"])
   }
 
-  @Test func pauseClipsLeftByNoNightAreFound() {
-    let night = night(pauses: 40, clips: [clip(0, lasting: 20)])
-    let files = ["pause-0.m4a", "pause-9.m4a", "snore.m4a", "night.caf"]
-    #expect(PauseClips.unreferenced(in: files, nights: [night]) == ["pause-9.m4a"])
+  @Test func pauseClipsAreNamedApartFromSnoringClips() {
     #expect(PauseClips.fileName(id: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!)
       == "pause-00000000-0000-0000-0000-000000000001.m4a")
   }
