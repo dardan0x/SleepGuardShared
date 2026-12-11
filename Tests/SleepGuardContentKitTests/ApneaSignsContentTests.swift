@@ -44,6 +44,14 @@ struct ApneaSignsContentTests {
     #expect(only != snoring)
   }
 
+  /// Pause clips show under the report only when there are some.
+  @Test func pauseClipsShowOnlyWhenThereAreSome() throws {
+    let with = try render(ApneaSignsSheetGallery(screen: .signsFoundWithClips).environment(\.theme, .sleepGuard))
+    let without = try render(ApneaSignsSheetGallery(screen: .signsFound).environment(\.theme, .sleepGuard))
+    #expect(with != without)
+    #expect(try #require(UIImage(data: with)).size.height > #require(UIImage(data: without)).size.height)
+  }
+
   /// The doctor's PDF is one page for any report, and is written as a file.
   @Test(arguments: [ApneaSignsOutcome.signsFound, .notHeardWell])
   func theDoctorPDFIsOnePage(_ outcome: ApneaSignsOutcome) throws {

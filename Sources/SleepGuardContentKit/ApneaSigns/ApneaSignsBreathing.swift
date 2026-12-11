@@ -9,6 +9,8 @@ struct ApneaSignsBreathing: View {
   let state: ApneaSignsState
   @Binding var usesAppleWatch: Bool
   let actions: ApneaSignsActions
+  var pauseClips: [ApneaPauseClip] = []
+  var playingClip: String?
   let open: (ApneaSignsPage) -> Void
   @Environment(\.theme) private var theme
 
@@ -23,10 +25,12 @@ struct ApneaSignsBreathing: View {
           .accessibilityLabel(Strings.a11yApneaSignsLoading)
       case let .loaded(report) where report.outcome == .notEnoughData:
         ApneaSignsWaiting(report: report, open: open)
+        clips
         ApneaSignsDoctor(onShare: nil)
         turnOff
       case let .loaded(report):
         ApneaSignsReportView(report: report, open: open)
+        clips
         ApneaSignsDoctor(onShare: actions.share)
         ApneaSignsHow()
         ApneaSignsKeepRecording()
@@ -35,6 +39,12 @@ struct ApneaSignsBreathing: View {
         SnoringPatternsHeadline(title: Strings.apneaSignsFailedTitle, message: Strings.apneaSignsFailedMessage)
         SnoringPatternsButton(title: Strings.actionTryAgain, action: actions.retry)
       }
+    }
+  }
+
+  @ViewBuilder private var clips: some View {
+    if !pauseClips.isEmpty {
+      ApneaSignsPauseClips(clips: pauseClips, playing: playingClip, play: actions.playClip)
     }
   }
 

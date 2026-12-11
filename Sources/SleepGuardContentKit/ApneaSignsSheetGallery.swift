@@ -12,6 +12,8 @@ struct ApneaSignsSheetGallery: View {
     /// Last night too quiet: the tip to move the phone closer.
     case collectingQuiet
     case signsFound
+    /// Signs found, with pause clips to listen to, one playing.
+    case signsFoundWithClips
     /// Apple Watch only: its notification, no phone nights yet.
     case signsFromApple
     case noSigns
@@ -60,6 +62,12 @@ struct ApneaSignsSheetGallery: View {
     apple: AppleBreathingCheck(nights: 14, elevatedNights: 9, notified: nil),
     limitations: [.quietNights(1), .melodyPauses(nights: 2)])
 
+  static let clips = [(2.0, 2.4, 24.0), (2.0, 4.1, 31.0), (5.0, 1.7, 19.0)].map { daysAgo, hour, seconds in
+    ApneaPauseClip(
+      id: "pause-\(daysAgo)-\(hour).m4a", start: now.addingTimeInterval(-daysAgo * 24 * 3600 + hour * 3600),
+      duration: seconds)
+  }
+
   var body: some View {
     Group {
       switch screen {
@@ -68,6 +76,10 @@ struct ApneaSignsSheetGallery: View {
       case .collecting: stack(.loaded(Self.report(.notEnoughData, [6, 3])))
       case .collectingQuiet: stack(.loaded(Self.report(.notEnoughData, [6, 3, nil])))
       case .signsFound: stack(.loaded(Self.found))
+      case .signsFoundWithClips:
+        ApneaSignsStack(
+          segment: $segment, breathing: .loaded(Self.found), snoring: .off, usesAppleWatch: $usesAppleWatch,
+          actions: .none, pauseClips: Self.clips, playingClip: Self.clips[1].id, open: { _ in })
       case .signsFromApple:
         stack(.loaded(Self.report(
           .signsFound, [], signs: [.appleNotification(Self.now.addingTimeInterval(-4 * 24 * 3600))],
@@ -110,6 +122,10 @@ struct ApneaSignsSheetGallery: View {
 
 #Preview("Signs found") {
   ScrollView { ApneaSignsSheetGallery(screen: .signsFound) }
+}
+
+#Preview("Signs found, pause clips") {
+  ScrollView { ApneaSignsSheetGallery(screen: .signsFoundWithClips) }
 }
 
 #Preview("No signs, alternate theme") {

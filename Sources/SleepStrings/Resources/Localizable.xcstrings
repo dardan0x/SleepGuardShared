@@ -5601,7 +5601,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only the result is kept, not extra audio. Nothing is uploaded."
+            "value": "Short clips are kept only from nights with many pauses. Nothing is uploaded."
           }
         }
       }
@@ -7175,6 +7175,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading your report"
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to pauses"
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few recordings from nights with many pauses: breathing, the quiet, then breathing again. They stay on this phone and are deleted when no longer needed."
+          }
+        }
+      }
+    },
+    "apneaSigns.clips.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet for %@"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.clips.play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "a11y.apneaSigns.clips.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
           }
         }
       }
