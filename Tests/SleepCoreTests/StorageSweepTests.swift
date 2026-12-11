@@ -32,4 +32,22 @@ struct StorageSweepTests {
     #expect(sweep.plan.dayLimited == [old.id])
     #expect(sweep.leftovers.isEmpty)
   }
+
+  @Test func pauseClipsAreNotLeftoversAndDontCountAgainstTheSizeLimit() {
+    let saved = NightFiles(
+      id: UUID(), start: now.addingTimeInterval(-86400), clipFileNames: ["snore.m4a"], pauseClipFileNames: ["pause-a.m4a"])
+    let pause = PauseClip(pause: .init(start: 100, end: 120), fileName: "pause-live.m4a")
+    let inProgress = Night(
+      start: now, end: now.addingTimeInterval(60), events: [],
+      breathing: NightBreathing(version: "2", heard: [], pauses: [pause.pause], clips: [pause]))
+    let sizes: [String: Int64] = ["snore.m4a": 500_000, "pause-a.m4a": 5_000_000, "pause-live.m4a": 100_000]
+
+    let sweep = StorageSweep.make(
+      nights: [saved], sizes: sizes, allFiles: Array(sizes.keys), inProgress: inProgress, now: now, maxDays: nil,
+      maxMB: 1)
+
+    #expect(sweep.leftovers.isEmpty)
+    #expect(sweep.plan.all.isEmpty)
+    #expect(saved.allFileNames.contains("pause-a.m4a"))
+  }
 }
