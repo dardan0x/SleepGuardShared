@@ -145,6 +145,34 @@ public final class CaptureEngine {
     return compressed.lastPathComponent
   }
 
+  /// Saves the microphone from `start` to `end` as `pause-<id>.m4a` in the
+  /// clips folder (`PauseClips`), from the audio kept while breathing is
+  /// measured. Its file name, or `nil` when that audio isn't held (breathing
+  /// not measured, or a pause, call or route change since `start`). The
+  /// snoring clip is not touched.
+  public func savePauseClip(from start: Date, to end: Date, id: UUID) async -> String? {
+    guard let audio = processor.pauseAudio(from: start, to: end) else { return nil }
+    let name = PauseClips.fileName(id: id, extension: "caf")
+    do {
+      try Self.write(audio.samples, sampleRate: audio.sampleRate, to: clipsDirectory.appendingPathComponent(name))
+    } catch {
+      Log.audio.error("Pause clip not saved: \(error.localizedDescription, privacy: .public)")
+      return nil
+    }
+    return await compressClip(named: name)
+  }
+
+  /// Mono float samples to a new file at `url`.
+  nonisolated static func write(_ samples: [Float], sampleRate: Double, to url: URL) throws {
+    guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1),
+          let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
+          let channel = buffer.floatChannelData?[0]
+    else { throw AudioCaptureError.invalidFormat }
+    buffer.frameLength = AVAudioFrameCount(samples.count)
+    for (index, sample) in samples.enumerated() { channel[index] = sample }
+    try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+  }
+
   /// Closes the open clip and deletes it.
   public func discardClip() {
     guard let url = clipURL else { return }
