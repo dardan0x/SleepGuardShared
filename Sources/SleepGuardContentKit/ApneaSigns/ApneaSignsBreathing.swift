@@ -4,8 +4,9 @@ import SleepGuardDesignKit
 import SleepStrings
 
 /// The Breathing part: intro, collecting, report or failure. "When to see a
-/// doctor" shows whatever the result. Locked: the notice first, and nothing
-/// that turns it on or off or asks to keep recording.
+/// doctor" shows whatever the result. Locked: the notice first, the details
+/// and clips blurred, and nothing that turns it on or off, shares, or asks to
+/// keep recording.
 struct ApneaSignsBreathing: View {
   let state: ApneaSignsState
   @Binding var usesAppleWatch: Bool
@@ -29,14 +30,14 @@ struct ApneaSignsBreathing: View {
         SnoringPatternsLoading()
           .accessibilityLabel(Strings.a11yApneaSignsLoading)
       case let .loaded(report) where report.outcome == .notEnoughData:
-        ApneaSignsWaiting(report: report, open: open)
+        ApneaSignsWaiting(report: report, open: open).lockedBlur(lock != nil)
         clips
         ApneaSignsDoctor(onShare: nil)
         if lock == nil { turnOff }
       case let .loaded(report):
-        ApneaSignsReportView(report: report, open: open)
+        ApneaSignsReportView(report: report, locked: lock != nil, open: open)
         clips
-        ApneaSignsDoctor(onShare: actions.share)
+        ApneaSignsDoctor(onShare: lock == nil ? actions.share : nil)
         ApneaSignsHow()
         if lock == nil {
           ApneaSignsKeepRecording()
@@ -52,6 +53,7 @@ struct ApneaSignsBreathing: View {
   @ViewBuilder private var clips: some View {
     if !pauseClips.isEmpty {
       ApneaSignsPauseClips(clips: pauseClips, playing: playingClip, play: actions.playClip)
+        .lockedBlur(lock != nil)
     }
   }
 
